@@ -36,39 +36,7 @@ const MENU = [
         img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
         imgAlt: 'Iced brown sugar oatmilk espresso',
         tags: ['Contains Nut'],
-      },
-      {
-        name: 'IcedBrownSugarOatmilkEspresso',
-        desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
-        price: '$8.05',
-        img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
-        imgAlt: 'Iced brown sugar oatmilk espresso',
-        tags: ['#1 most liked'],
-      },
-      {
-        name: 'IcedBrownSugarOatmilkEspresso',
-        desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
-        price: '$8.05',
-        img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
-        imgAlt: 'Iced brown sugar oatmilk espresso',
-        tags: ['#1 most liked'],
-      },
-      {
-        name: 'IcedBrownSugarOatmilkEspresso',
-        desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
-        price: '$8.05',
-        img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
-        imgAlt: 'Iced brown sugar oatmilk espresso',
-        tags: ['#1 most liked'],
-      },
-      {
-        name: 'IcedBrownSugarOatmilkEspresso',
-        desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
-        price: '$8.05',
-        img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
-        imgAlt: 'Iced brown sugar oatmilk espresso',
-        tags: ['#1 most liked'],
-      },
+      }
     ],
   },
 
@@ -126,12 +94,11 @@ const MENU = [
     eyebrow: 'Milk, but better',
     items: [
       {
-        name: 'Classic Milk Tea',
-        desc: 'Taiwanese black tea with creamy milk, sweetened to your preference. Add tapioca pearls.',
-        price: '$6.50',
-        img: 'images/FoodStuffs/Drinks/IMG_2613.JPG',
-        imgAlt: 'Classic milk tea with boba',
-        tags: ['popular'],
+        name: 'Taro Milk Tea',
+        desc: 'Blended taro milk tea with ice — thick, creamy, and ice cold.',
+        price: '$6.00',
+        img: 'images/FoodStuffs/MenuItems/TaroMilkTea.JPG',
+        imgAlt: 'Purple Taro Milk Tea with Cold Foam.',
       }
     ],
   },
@@ -142,13 +109,13 @@ const MENU = [
     eyebrow: 'You are not performative enough without it',
     items: [
       {
-        name: 'Iced Strawberry Matcha Latte',
+        name: 'Strawberry Matcha Latte',
         desc: 'Ceremonial matcha layered over strawberry milk for a vibrant, refreshing drink. 16 oz.',
-        price: '$9.60',
-        img: 'images/FoodStuffs/Drinks/IMG_3057.JPG',
+        price: '$8:00',
+        img: 'images/FoodStuffs/MenuItems/StrawberryMatchaLatte.JPG',
         imgAlt: 'Iced strawberry matcha latte',
         tags: ['#2 most liked'],
-      }
+      }, 
     ],
   },
 
@@ -158,28 +125,57 @@ const MENU = [
     eyebrow: 'Ice cold and refreshing',
     items: [
       {
-        name: 'Frozen Taro Milk Tea',
+        name: 'Thai Tea Smoothie',
         desc: 'Blended taro milk tea with ice — thick, creamy, and ice cold.',
-        price: '$7.50',
-        img: 'images/FoodStuffs/Drinks/IMG_2809.JPG',
-        imgAlt: 'Frozen taro milk tea',
+        price: '$7.85',
+        img: 'images/FoodStuffs/MenuItems/ThaiTea.JPG',
+        imgAlt: 'Orange Thai Tea Smoothie.',
+      },
+      {
+        name: 'Thai Tea Frappe',
+        desc: 'Blended taro milk tea with ice — thick, creamy, and ice cold.',
+        price: '$7.85',
+        img: 'images/FoodStuffs/MenuItems/ThaiTeaFrappe.JPG',
+        imgAlt: 'Orange Thai Tea Smoothie with whipped cream.',
       }
     ],
   },
 
   {
     id: 'micco-special',
-    label: 'Micco Special',
+    label: 'Food Stuffs',
     eyebrow: 'Specialty made just for you',
     items: [
       {
-        name: 'Micco Breakfast',
+        name: 'Taiwanese Ham Breakfast Sandwich',
         desc: 'Our signature morning plate — ask your server about today\'s combination.',
-        price: 'Market price',
-        img: 'images/FoodStuffs/Food/IMG_2661.JPG',
-        imgAlt: 'Micco breakfast plate',
-        tags: ['house special'],
-      }
+        price: '$10.25',
+        img: 'images/FoodStuffs/MenuItems/TaiwaneseHamBreakfastSandwiches.JPEG',
+        imgAlt: 'Taiwanese ham breakfast sandwich.',
+      },
+      {
+        name: 'Dan Bing',
+        desc: 'Our signature morning plate — ask your server about today\'s combination.',
+        price: '$10.25',
+        img: 'images/FoodStuffs/MenuItems/TaiawneseDanBing.JPEG',
+        imgAlt: 'Cheese spread on top of Taiwanese Dan Bing.',
+      },
+      {
+        name: 'Street Corn Avocado Toast',
+        desc: 'Our signature morning plate — ask your server about today\'s combination.',
+        price: '$8.50',
+        img: 'images/FoodStuffs/MenuItems/StreetCornAvocadoToast.JPEG',
+        imgAlt: 'Taiwanese street corn on toast with avocado and cilantro spread.',
+      },
+      {
+        name: 'Snow Pea Soup',
+        desc: 'Our signature morning plate — ask your server about today\'s combination.',
+        price: '$8.50',
+        img: 'images/FoodStuffs/MenuItems/SnowPearSoup.JPEG',
+        imgAlt: 'Taiwanese street corn on toast with avocado and cilantro spread.',
+      },
+
+
     ],
   },
 
@@ -189,12 +185,33 @@ const MENU = [
     eyebrow: 'Better than pancakes, trust us',
     items: [
       {
-        name: 'Classic Waffle',
+        name: 'Vanilla Wafflewich',
         desc: 'Golden, crisp Belgian-style waffle served with butter, maple syrup, and powdered sugar.',
-        price: '$10.00',
-        img: 'images/FoodStuffs/Food/IMG_3018.JPG',
-        imgAlt: 'Classic waffle',
-      }
+        price: '$18.60',
+        img: 'images/FoodStuffs/MenuItems/VanillaWafflewich.JPG',
+        imgAlt: 'Vanilla wafflewich with strawberries and whipped cream.',
+      },
+      {
+        name: 'Strawberry Banana Waffle',
+        desc: 'Our signature morning plate — ask your server about today\'s combination.',
+        price: '$12.75',
+        img: 'images/FoodStuffs/MenuItems/StrawberryBananaWaffle.JPEG',
+        imgAlt: 'Strawberry and banana spread on top of a waffle.',
+      },
+      {
+        name: 'Strawberry Jam Fluffy Pancakes',
+        desc: 'Our signature morning plate — ask your server about today\'s combination.',
+        price: '$15.00',
+        img: 'images/FoodStuffs/MenuItems/StrawberryJamFluffyPancakes.JPEG',
+        imgAlt: 'Strawberry jam on top of fluffy pancakes.',
+      },
+      {
+        name: 'Strawberry Banana Waffle Sundae',
+        desc: 'Our signature morning plate — ask your server about today\'s combination.',
+        price: '$12.00',
+        img: 'images/FoodStuffs/MenuItems/StrawberryBananaWaffleSundae.JPEG',
+        imgAlt: 'Strawberry jam on top of a waffle sundae.',
+      },
     ],
   },
 
