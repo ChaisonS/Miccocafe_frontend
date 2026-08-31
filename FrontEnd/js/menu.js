@@ -35,63 +35,39 @@ const MENU = [
         price: '$8.05',
         img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
         imgAlt: 'Iced brown sugar oatmilk espresso',
+        tags: ['Contains Nut'],
+      },
+      {
+        name: 'Iced Brown Sugar Oatmilk Espresso',
+        desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
+        price: '$8.05',
+        img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
+        imgAlt: 'Iced brown sugar oatmilk espresso',
         tags: ['#1 most liked'],
       },
       {
-        name: 'Iced Latte',
-        desc: 'Chilled espresso with milk. 16 oz.',
-        price: '$6.30',
-        img: 'images/FoodStuffs/Drinks/IMG_3056.JPG',
-        imgAlt: 'Iced latte',
-      },
-      {
-        name: 'Iced Coconut Latte',
-        desc: 'Chilled espresso with coconut milk for a rich, mildly sweet drink. 16 oz.',
-        price: '$7.50',
-        img: 'images/FoodStuffs/Drinks/IMG_2618.JPG',
-        imgAlt: 'Iced coconut latte',
-      },
-      {
-        name: 'Iced Mocha',
-        desc: 'Espresso, chocolate, and milk topped with cold foam, cocoa powder, and chocolate drizzle. 16 oz.',
+        name: 'Iced Brown Sugar Oatmilk Espresso',
+        desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
         price: '$8.05',
-        img: 'images/FoodStuffs/Drinks/IMG_2631.JPG',
-        imgAlt: 'Iced mocha with cold foam',
+        img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
+        imgAlt: 'Iced brown sugar oatmilk espresso',
+        tags: ['#1 most liked'],
       },
       {
-        name: 'Cold Brew Tiramisu',
-        desc: "La Colombe's medium roast with house-made tiramisu cream, topped with cocoa powder and a ladyfinger.",
-        price: '$9.20',
-        img: 'images/FoodStuffs/Drinks/IMG_2626.JPG',
-        imgAlt: 'Cold brew tiramisu coffee',
+        name: 'Iced Brown Sugar Oatmilk Espresso',
+        desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
+        price: '$8.05',
+        img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
+        imgAlt: 'Iced brown sugar oatmilk espresso',
+        tags: ['#1 most liked'],
       },
       {
-        name: 'Hot Latte',
-        desc: 'Espresso with steamed milk and a smooth layer of foam. 12 oz / 16 oz.',
-        price: '$6.30 – $6.90',
-        img: 'images/FoodStuffs/Drinks/IMG_2565.JPG',
-        imgAlt: 'Hot latte with latte art',
-      },
-      {
-        name: 'Hot Caramel Macchiato',
-        desc: 'Steamed milk topped with espresso and caramel drizzle. 12 oz / 16 oz.',
-        price: '$8.05 – $8.70',
-        img: 'images/FoodStuffs/Drinks/IMG_2569.JPG',
-        imgAlt: 'Caramel macchiato',
-      },
-      {
-        name: 'Hot Mocha',
-        desc: 'Espresso, mocha, and steamed milk topped with whipped cream and chocolate drizzle. 12 oz / 16 oz.',
-        price: '$8.05 – $8.60',
-        img: 'images/FoodStuffs/Drinks/IMG_2573.JPG',
-        imgAlt: 'Hot mocha with whipped cream',
-      },
-      {
-        name: 'Hot Americano',
-        desc: 'Espresso diluted with hot water. 12 oz / 16 oz.',
-        price: '$4.90 – $6.00',
-        img: 'images/FoodStuffs/Drinks/IMG_3050.JPG',
-        imgAlt: 'Hot americano',
+        name: 'Iced Brown Sugar Oatmilk Espresso',
+        desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
+        price: '$8.05',
+        img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
+        imgAlt: 'Iced brown sugar oatmilk espresso',
+        tags: ['#1 most liked'],
       },
     ],
   },
@@ -99,7 +75,7 @@ const MENU = [
   {
     id: 'brew-tea',
     label: 'Brew Tea',
-    eyebrow: 'Placeholder Items Below:',
+    eyebrow: 'Yummy Tea with every leaf',
     items: [
       {
         name: 'Thai Iced Tea',
@@ -110,25 +86,36 @@ const MENU = [
         tags: ['popular'],
       },
       {
-        name: 'Oolong Milk Tea',
-        desc: 'Fragrant high-mountain oolong brewed and blended with creamy milk. Hot or iced.',
-        price: '$6.00',
-        img: 'images/FoodStuffs/Drinks/IMG_2578.JPG',
-        imgAlt: 'Oolong milk tea',
+        name: 'Iced Brown Sugar Oatmilk Espresso',
+        desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
+        price: '$8.05',
+        img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
+        imgAlt: 'Iced brown sugar oatmilk espresso',
+        tags: ['#1 most liked'],
       },
       {
-        name: 'Jasmine Green Tea',
-        desc: 'Delicate jasmine-scented green tea, brewed to order. Light, floral, and refreshing.',
-        price: '$5.00',
-        img: 'images/FoodStuffs/Drinks/IMG_2749.JPG',
-        imgAlt: 'Jasmine green tea',
+        name: 'Iced Brown Sugar Oatmilk Espresso',
+        desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
+        price: '$8.05',
+        img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
+        imgAlt: 'Iced brown sugar oatmilk espresso',
+        tags: ['#1 most liked'],
       },
       {
-        name: 'Lemon Black Tea',
-        desc: 'Brisk black tea over ice with freshly squeezed lemon. Clean and bright.',
-        price: '$5.50',
-        img: 'images/FoodStuffs/Drinks/IMG_2579.JPG',
-        imgAlt: 'Lemon iced black tea',
+        name: 'Iced Brown Sugar Oatmilk Espresso',
+        desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
+        price: '$8.05',
+        img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
+        imgAlt: 'Iced brown sugar oatmilk espresso',
+        tags: ['#1 most liked'],
+      },
+      {
+        name: 'Iced Brown Sugar Oatmilk Espresso',
+        desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
+        price: '$8.05',
+        img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
+        imgAlt: 'Iced brown sugar oatmilk espresso',
+        tags: ['#1 most liked'],
       },
     ],
   },
@@ -136,7 +123,7 @@ const MENU = [
   {
     id: 'milk-tea',
     label: 'Milk Tea',
-    eyebrow: 'Placeholder Items Below:',
+    eyebrow: 'Milk, but better',
     items: [
       {
         name: 'Classic Milk Tea',
@@ -145,36 +132,14 @@ const MENU = [
         img: 'images/FoodStuffs/Drinks/IMG_2613.JPG',
         imgAlt: 'Classic milk tea with boba',
         tags: ['popular'],
-      },
-      {
-        name: 'Taro Milk Tea',
-        desc: 'Creamy taro blended with milk tea. Naturally sweet and earthy, with tapioca pearls.',
-        price: '$7.00',
-        img: 'images/FoodStuffs/Drinks/IMG_2819.JPG',
-        imgAlt: 'Taro milk tea',
-      },
-      {
-        name: 'Brown Sugar Boba Milk',
-        desc: 'Fresh milk layered with caramelized brown sugar syrup and chewy tiger pearls.',
-        price: '$7.50',
-        img: 'images/FoodStuffs/Drinks/IMG_2795.JPG',
-        imgAlt: 'Brown sugar boba milk',
-        tags: ['popular'],
-      },
-      {
-        name: 'Wintermelon Milk Tea',
-        desc: 'Subtly sweet wintermelon syrup with milk tea and boba. A Taiwanese classic.',
-        price: '$6.75',
-        img: 'images/FoodStuffs/Drinks/IMG_2800.JPG',
-        imgAlt: 'Wintermelon milk tea',
-      },
+      }
     ],
   },
 
   {
     id: 'matcha',
     label: 'Matcha',
-    eyebrow: 'Placeholder Items Below:',
+    eyebrow: 'You are not performative enough without it',
     items: [
       {
         name: 'Iced Strawberry Matcha Latte',
@@ -183,36 +148,14 @@ const MENU = [
         img: 'images/FoodStuffs/Drinks/IMG_3057.JPG',
         imgAlt: 'Iced strawberry matcha latte',
         tags: ['#2 most liked'],
-      },
-      {
-        name: 'Iced Mango Matcha Latte',
-        desc: 'Bright mango and earthy matcha layered over milk and ice. Tropical and energizing. 16 oz.',
-        price: '$9.60',
-        img: 'images/FoodStuffs/Drinks/IMG_2805.JPG',
-        imgAlt: 'Iced mango matcha latte',
-        tags: ['#3 most liked'],
-      },
-      {
-        name: 'Iced Matcha Latte',
-        desc: 'Ceremonial grade matcha whisked and poured over milk and ice. Pure and clean. 16 oz.',
-        price: '$8.40',
-        img: 'images/FoodStuffs/Drinks/IMG_2750.JPG',
-        imgAlt: 'Iced matcha latte',
-      },
-      {
-        name: 'Hot Matcha Latte',
-        desc: 'Whisked ceremonial matcha with steamed oat or whole milk. Earthy and smooth.',
-        price: '$7.50',
-        img: 'images/FoodStuffs/Drinks/IMG_2591.JPG',
-        imgAlt: 'Hot matcha latte',
-      },
+      }
     ],
   },
 
   {
     id: 'frozen',
     label: 'Frozen Drinks',
-    eyebrow: 'Placeholder Items Below:',
+    eyebrow: 'Ice cold and refreshing',
     items: [
       {
         name: 'Frozen Taro Milk Tea',
@@ -220,36 +163,14 @@ const MENU = [
         price: '$7.50',
         img: 'images/FoodStuffs/Drinks/IMG_2809.JPG',
         imgAlt: 'Frozen taro milk tea',
-      },
-      {
-        name: 'Frozen Matcha Latte',
-        desc: 'Ceremonial matcha blended smooth with milk and ice. Rich and refreshing.',
-        price: '$8.00',
-        img: 'images/FoodStuffs/Drinks/IMG_2577.JPG',
-        imgAlt: 'Frozen matcha latte',
-      },
-      {
-        name: 'Frozen Coffee',
-        desc: 'Espresso blended with milk and ice into a smooth, slushy coffee drink.',
-        price: '$7.00',
-        img: 'images/FoodStuffs/Drinks/IMG_2590.JPG',
-        imgAlt: 'Frozen blended coffee',
-      },
-      {
-        name: 'Mango Sago',
-        desc: 'Fresh mango purée blended with coconut milk and chewy sago pearls, served cold.',
-        price: '$8.55',
-        img: 'images/FoodStuffs/Drinks/IMG_3055.JPG',
-        imgAlt: 'Mango sago drink',
-        tags: ['popular'],
-      },
+      }
     ],
   },
 
   {
     id: 'micco-special',
     label: 'Micco Special',
-    eyebrow: 'Placeholder Items Below:',
+    eyebrow: 'Specialty made just for you',
     items: [
       {
         name: 'Micco Breakfast',
@@ -258,37 +179,14 @@ const MENU = [
         img: 'images/FoodStuffs/Food/IMG_2661.JPG',
         imgAlt: 'Micco breakfast plate',
         tags: ['house special'],
-      },
-      {
-        name: 'Fan Tuan',
-        desc: 'Taiwanese sticky rice roll packed with pickled cabbage, meat floss, and crunchy you tiao. Warm and satisfying.',
-        price: '$9.00',
-        img: 'images/FoodStuffs/Food/IMG_2844.JPG',
-        imgAlt: 'Taiwanese fan tuan rice roll',
-        tags: ['popular'],
-      },
-      {
-        name: 'Dan Bing',
-        desc: 'Classic Taiwanese egg crepe — thin, soft, and wrapped around egg with your choice of filling.',
-        price: '$9.30',
-        img: 'images/FoodStuffs/Food/IMG_2690.JPG',
-        imgAlt: 'Dan bing Taiwanese egg crepe',
-        tags: ['popular'],
-      },
-      {
-        name: 'Pesto Chicken Panini',
-        desc: 'Grilled chicken with house-made pesto, melted cheese, and fresh greens on toasted bread.',
-        price: '$18.75',
-        img: 'images/FoodStuffs/Food/IMG_2836.JPG',
-        imgAlt: 'Pesto chicken panini',
-      },
+      }
     ],
   },
 
   {
     id: 'waffles',
     label: 'Waffles',
-    eyebrow: 'Placeholder Items Below:',
+    eyebrow: 'Better than pancakes, trust us',
     items: [
       {
         name: 'Classic Waffle',
@@ -296,36 +194,14 @@ const MENU = [
         price: '$10.00',
         img: 'images/FoodStuffs/Food/IMG_3018.JPG',
         imgAlt: 'Classic waffle',
-      },
-      {
-        name: 'Matcha Waffle',
-        desc: 'Crispy matcha-flavored waffle with red bean paste, mochi, and a dusting of powdered sugar.',
-        price: '$12.00',
-        img: 'images/FoodStuffs/Food/IMG_2644.JPG',
-        imgAlt: 'Matcha waffle with red bean',
-        tags: ['popular'],
-      },
-      {
-        name: 'Strawberry Waffle',
-        desc: 'Light waffle topped with fresh strawberries, whipped cream, and strawberry compote.',
-        price: '$12.00',
-        img: 'images/FoodStuffs/Food/IMG_2968.JPG',
-        imgAlt: 'Strawberry waffle with cream',
-      },
-      {
-        name: 'Taro Waffle',
-        desc: 'Taro-infused waffle batter served with taro cream, coconut drizzle, and fresh fruit.',
-        price: '$12.00',
-        img: 'images/FoodStuffs/Food/IMG_2959.JPG',
-        imgAlt: 'Taro waffle',
-      },
+      }
     ],
   },
 
   {
     id: 'shaved-ice',
     label: 'Taro Ball Shaved Ice',
-    eyebrow: 'Placeholder Items Below:',
+    eyebrow: 'Shaved ice with micco toppings',
     items: [
       {
         name: 'Grass Jelly & Taro Ball Shaved Ice',
@@ -334,28 +210,7 @@ const MENU = [
         img: 'images/FoodStuffs/Food/IMG_3040.JPG',
         imgAlt: 'Grass jelly taro ball shaved ice',
         tags: ['popular'],
-      },
-      {
-        name: 'Mango Shaved Ice',
-        desc: 'Snowy shaved ice piled with fresh mango, mango sauce, and condensed milk.',
-        price: '$13.00',
-        img: 'images/FoodStuffs/Food/IMG_2859.JPG',
-        imgAlt: 'Mango shaved ice',
-      },
-      {
-        name: 'Strawberry Matcha Shaved Ice',
-        desc: 'Matcha-flavored shaved ice layered with fresh strawberries and sweetened condensed milk.',
-        price: '$13.00',
-        img: 'images/FoodStuffs/Food/IMG_2690.JPG',
-        imgAlt: 'Strawberry matcha shaved ice',
-      },
-      {
-        name: 'Red Bean Shaved Ice',
-        desc: 'Classic Taiwanese baobing — shaved ice topped with sweetened red beans, mochi, and condensed milk.',
-        price: '$12.00',
-        img: 'images/FoodStuffs/Food/IMG_2836.JPG',
-        imgAlt: 'Red bean shaved ice',
-      },
+      }
     ],
   },
 
@@ -392,8 +247,8 @@ function menuItemTemplate(item) {
    ANIMATION: flip current cards out, then fly new ones in
    direction: 'left' | 'right' (which way new cards come FROM)
    ============================================================ */
-const FLIP_DURATION  = 320;   // ms — how long exit animation takes
-const STAGGER_MS     = 55;    // ms between each card flying in
+const FLIP_DURATION  = 180;   // ms — how long exit animation takes
+const STAGGER_MS     = 20;    // ms between each card flying in
 
 function animateOut(cards) {
   return new Promise(resolve => {
