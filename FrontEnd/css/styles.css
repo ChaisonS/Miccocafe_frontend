@@ -2,6 +2,14 @@
    MICCO CAFE — styles.css
    ============================================================ */
 
+/*
+
+Hi, I'm Chaison the main writer of this CSS file. If you want to know more about how this file is structured, please read the comments in this file.
+If you want to know what you're editing, all the things used here are used in each html file. To edit something specifically, find the class it is in the html and edit accordingly.
+
+*/
+
+
 /* --- Google Fonts --- */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Courier+Prime:wght@400;700&display=swap');
 
@@ -31,13 +39,28 @@ body {
   color: var(--color-taupe);
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: 16px;
+  font-size: 24px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
+
+/* --- Skip to Main Content --- */
+.skip-to-main {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-espresso);
+  color: var(--color-white);
+  padding: 8px 16px;
+  text-decoration: underline;
+  z-index: 1000;
+}
+.skip-to-main:focus {
+  top: 0;
+}
 
 /* --- Typography Scale --- */
 h1, h2, h3, h4 {
@@ -66,11 +89,11 @@ p  { max-width: 62ch; }
 
 .eyebrow {
   font-family: var(--font-body);
-  font-size: 0.7rem;
+  font-size: 1.0rem;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-latte);
+  color: #8B6F47;
   display: block;
   margin-bottom: 12px;
 }
@@ -94,10 +117,15 @@ p  { max-width: 62ch; }
   color: var(--color-espresso);
   transition: background var(--transition), color var(--transition);
   cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }
 .btn:hover {
   background: var(--color-espresso);
   color: var(--color-white);
+}
+.btn:focus {
+  outline: 2px solid var(--color-espresso);
 }
 .btn--light {
   border-color: var(--color-white);
@@ -149,9 +177,12 @@ p  { max-width: 62ch; }
   text-transform: uppercase;
   color: var(--color-taupe);
   transition: color var(--transition);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }
 .nav__links a:hover,
 .nav__links a.active { color: var(--color-espresso); }
+.nav__links a:focus { outline: 2px solid var(--color-espresso); }
 
 /* Hamburger */
 .nav__hamburger {
@@ -162,6 +193,11 @@ p  { max-width: 62ch; }
   padding: 4px;
   background: none;
   border: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.nav__hamburger:focus {
+  outline: 2px solid var(--color-espresso);
 }
 .nav__hamburger span {
   display: block;
@@ -191,8 +227,11 @@ p  { max-width: 62ch; }
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-taupe);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }
 .nav__mobile a:hover { color: var(--color-espresso); }
+.nav__mobile a:focus { outline: 2px solid var(--color-espresso); }
 
 /* ============================================================
    HERO (index.html)
@@ -239,7 +278,7 @@ p  { max-width: 62ch; }
 }
 .hero__tagline {
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 1.2rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: rgba(255,255,255,0.8);
@@ -262,15 +301,20 @@ p  { max-width: 62ch; }
   background: rgba(255,255,255,0.4);
   cursor: pointer;
   transition: background var(--transition);
+  border: none;
+  padding: 0;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }
 .hero__dot.active { background: var(--color-white); }
+.hero__dot:focus { outline: 2px solid var(--color-white); }
 
 /* ============================================================
    HOURS STRIP
    ============================================================ */
 .hours-strip {
   background: var(--color-espresso);
-  color: rgba(255,255,255,0.75);
+  color: rgba(255,255,255,0.9);
   padding: 18px 0;
   text-align: center;
   font-size: 0.72rem;
@@ -278,7 +322,7 @@ p  { max-width: 62ch; }
   text-transform: uppercase;
 }
 .hours-strip strong { color: var(--color-white); font-weight: 500; }
-.hours-strip .sep { margin: 0 20px; opacity: 0.3; }
+.hours-strip .sep { margin: 0 20px; opacity: 0.5; }
 
 /* ============================================================
    WELCOME / INTRO
@@ -290,7 +334,7 @@ p  { max-width: 62ch; }
   align-items: center;
 }
 .intro__text .divider { margin: 20px 0 28px; }
-.intro__text p { color: var(--color-taupe); margin-bottom: 32px; }
+.intro__text p { color: var(--color-taupe); margin-bottom: 32px; font-size: 1.2rem; }
 .intro__image {
   aspect-ratio: 4/5;
   overflow: hidden;
@@ -351,21 +395,21 @@ p  { max-width: 62ch; }
 }
 .testimonial-card__quote {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   font-style: italic;
   color: var(--color-espresso);
   line-height: 1.6;
   margin-bottom: 24px;
 }
 .testimonial-card__author {
-  font-size: 0.7rem;
+  font-size: 0.9rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--color-latte);
+  color: #5C4A35;
 }
 .testimonial-card__stars {
-  color: var(--color-latte);
-  font-size: 0.8rem;
+  color: #5C4A35;
+  font-size: 1.3rem;
   margin-bottom: 16px;
   letter-spacing: 3px;
 }
@@ -405,7 +449,7 @@ p  { max-width: 62ch; }
   margin-bottom: 12px;
 }
 .page-hero p {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--color-latte);
@@ -443,7 +487,7 @@ p  { max-width: 62ch; }
   border-bottom: 2px solid transparent;
   cursor: pointer;
   font-family: var(--font-body);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -452,6 +496,8 @@ p  { max-width: 62ch; }
   white-space: nowrap;
   transition: color var(--transition), border-color var(--transition);
   margin-bottom: -1px;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
 }
 .menu-tab:hover {
   color: var(--color-espresso);
@@ -459,6 +505,9 @@ p  { max-width: 62ch; }
 .menu-tab.active {
   color: var(--color-espresso);
   border-bottom-color: var(--color-espresso);
+}
+.menu-tab:focus {
+  outline: 2px solid var(--color-espresso);
 }
 
 /* Section label */
@@ -531,8 +580,8 @@ p  { max-width: 62ch; }
   font-family: var(--font-utility);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--color-latte);
-  border: 1px solid var(--color-latte);
+  color: #5C4A35;
+  border: 1px solid #5C4A35;
   padding: 2px 7px;
   border-radius: 20px;
 }
@@ -559,7 +608,7 @@ p  { max-width: 62ch; }
   overflow: hidden;
 }
 .about-story__image img { width: 100%; height: 100%; object-fit: cover; }
-.about-story__text p { color: var(--color-taupe); margin-bottom: 20px; }
+.about-story__text p { color: var(--color-taupe); margin-bottom: 20px; font-size: 1.3rem;} 
 
 .values { background: var(--color-white); }
 .values__header { text-align: center; margin-bottom: 56px; }
@@ -722,19 +771,19 @@ p  { max-width: 62ch; }
 }
 .visit-block { margin-bottom: 40px; }
 .visit-block__label {
-  font-size: 0.68rem;
+  font-size: 1.2rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-latte);
   display: block;
   margin-bottom: 10px;
 }
-.visit-block p { color: var(--color-taupe); font-size: 0.95rem; }
+.visit-block p { color: var(--color-taupe); font-size: 1.0rem; }
 .visit-block a { color: var(--color-espresso); border-bottom: 1px solid var(--color-latte); }
 .hours-table { width: 100%; border-collapse: collapse; }
 .hours-table td {
   padding: 8px 0;
-  font-size: 0.9rem;
+  font-size: 1.2rem;
   color: var(--color-taupe);
   border-bottom: 1px solid var(--color-warm-cream);
 }
@@ -797,10 +846,13 @@ p  { max-width: 62ch; }
 .footer__col ul { display: flex; flex-direction: column; gap: 10px; }
 .footer__col a {
   font-size: 0.88rem;
-  color: rgba(255,255,255,0.55);
+  color: rgba(255,255,255,0.85);
   transition: color var(--transition);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }
 .footer__col a:hover { color: var(--color-white); }
+.footer__col a:focus { outline: 2px solid rgba(255,255,255,0.85); }
 .footer__col p { font-size: 0.88rem; line-height: 1.7; }
 .footer__bottom {
   border-top: 1px solid rgba(255,255,255,0.1);
@@ -816,10 +868,13 @@ p  { max-width: 62ch; }
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.75);
   transition: color var(--transition);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }
 .footer__social a:hover { color: var(--color-white); }
+.footer__social a:focus { outline: 2px solid rgba(255,255,255,0.75); }
 
 /* ============================================================
    RESPONSIVE

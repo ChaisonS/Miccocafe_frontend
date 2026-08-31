@@ -30,7 +30,7 @@ const MENU = [
     eyebrow: 'Espresso Bar',
     items: [
       {
-        name: 'Iced Brown Sugar Oatmilk Espresso',
+        name: 'IcedBrownSugarOatmilkEspresso',
         desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
         price: '$8.05',
         img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
@@ -38,7 +38,7 @@ const MENU = [
         tags: ['Contains Nut'],
       },
       {
-        name: 'Iced Brown Sugar Oatmilk Espresso',
+        name: 'IcedBrownSugarOatmilkEspresso',
         desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
         price: '$8.05',
         img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
@@ -46,7 +46,7 @@ const MENU = [
         tags: ['#1 most liked'],
       },
       {
-        name: 'Iced Brown Sugar Oatmilk Espresso',
+        name: 'IcedBrownSugarOatmilkEspresso',
         desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
         price: '$8.05',
         img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
@@ -54,7 +54,7 @@ const MENU = [
         tags: ['#1 most liked'],
       },
       {
-        name: 'Iced Brown Sugar Oatmilk Espresso',
+        name: 'IcedBrownSugarOatmilkEspresso',
         desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
         price: '$8.05',
         img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
@@ -62,7 +62,7 @@ const MENU = [
         tags: ['#1 most liked'],
       },
       {
-        name: 'Iced Brown Sugar Oatmilk Espresso',
+        name: 'IcedBrownSugarOatmilkEspresso',
         desc: 'Shaken espresso with oatmilk and brown sugar, topped with cinnamon. 16 oz.',
         price: '$8.05',
         img: 'images/FoodStuffs/Drinks/IMG_2992.JPG',
@@ -233,7 +233,6 @@ function menuItemTemplate(item) {
       <div class="menu-item__body">
         <div class="menu-item__info">
           <h4>${item.name}</h4>
-          <p class="menu-item__desc">${item.desc}</p>
           ${tagsHTML}
         </div>
         <span class="menu-item__price">${item.price}</span>
