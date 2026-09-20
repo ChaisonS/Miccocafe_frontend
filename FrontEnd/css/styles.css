@@ -1024,11 +1024,6 @@ p  { max-width: 62ch; }
   mix-blend-mode: multiply;
 }
 .footer__tagline { font-size: 0.82rem; line-height: 1.6; }
-.footer--menu .footer__tagline,
-.footer--menu .footer__col p,
-.footer--menu .footer__bottom {
-  color: #5F5145;
-}
 .footer__col h4 {
   font-family: var(--font-body);
   font-size: 0.68rem;
