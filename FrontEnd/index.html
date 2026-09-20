@@ -12,7 +12,7 @@
   <!-- NAV -->
   <nav class="nav" role="navigation" aria-label="Main navigation">
     <div class="nav__inner">
-      <a href="index.html" class="nav__logo">Micco Cafe</a>
+      <a href="index.html" class="nav__logo" aria-label="Micco Cafe home"><img src="images/HorizLogo.png" alt="Micco Cafe" /></a>
       <ul class="nav__links">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
@@ -44,9 +44,17 @@
         <div class="hero__slide" style="background-image: url('images/Cafe/IMG_2755.JPG');"></div>
       </div>
       <div class="hero__content">
-        <p class="hero__tagline">Taiwanese Cafe &amp; Restaurant · Open Daily</p>
-        <h1>Micco Cafe</h1>
+        <p class="hero__tagline">Bayside, Queens</p>
+        <h1>MICCO CAFE</h1>
         <a href="menu.html" class="btn btn--light">View Menu</a>
+        <div class="hero__divider" aria-hidden="true">
+          <span class="hero__divider-line"></span>
+          <span class="hero__divider-dots">
+            <span></span><span class="hero__divider-dot--large"></span><span></span>
+          </span>
+          <span class="hero__divider-line"></span>
+        </div>
+        <p class="hero__hours">Open Daily</p>
       </div>
       <div class="hero__dots" role="tablist" aria-label="Slideshow controls">
         <div class="hero__dot active" role="tab" aria-label="Slide 1"></div>
@@ -58,11 +66,11 @@
 
     <!-- HOURS STRIP -->
     <div class="hours-strip">
-      <strong>Open Daily</strong>
+      <strong>989•783•4055</strong>
       <span class="sep">|</span>
-      Mon – Fri &nbsp;·&nbsp; <strong>8:00 AM – 9:30 PM</strong>
+      <span class="hours-strip__group">SUN - THURS &nbsp;·&nbsp; <strong>8:30 AM – 10:00 PM</strong></span>
       <span class="sep">|</span>
-      Sat – Sun &nbsp;·&nbsp; <strong>8:00 AM – 10:00 PM</strong>
+      <span class="hours-strip__group">FRI - SAT &nbsp;·&nbsp; <strong>8:30 AM – 11:00 PM</strong></span>
       <span class="sep">|</span>
       Dine-In · Takeout · Delivery
     </div>
@@ -101,22 +109,31 @@
       </div>
       <div class="gallery">
         <div class="gallery__item">
-          <img src="images/FoodStuffs/multifoodshot/IMG_3066.JPG" alt="Assorted food items at Micco Cafe" loading="lazy" />
+          <img src="images/ATasteOfMicco/ATOM_A.jpeg" alt="A Taste of Micco photo A" loading="lazy" />
         </div>
         <div class="gallery__item">
-          <img src="images/FoodStuffs/Food/IMG_1348.JPEG" alt="Waffles with chocolate on them" loading="lazy" />
+          <img src="images/ATasteOfMicco/ATOM_B.JPG" alt="A Taste of Micco photo B" loading="lazy" />
         </div>
         <div class="gallery__item">
-          <img src="images/FoodStuffs/MenuItems/BreakfastRoll.JPG" alt="Micco Cafe Breakfast Roll" loading="lazy" />
+          <img src="images/ATasteOfMicco/ATOM_C.jpeg" alt="A Taste of Micco photo C" loading="lazy" />
         </div>
         <div class="gallery__item">
-          <img src="images/FoodStuffs/MenuItems/ThaiTeaFrappe.JPG" alt="Micco Cafe Thai Tea Frappe" loading="lazy" />
+          <img src="images/ATasteOfMicco/ATOM_D.JPG" alt="A Taste of Micco photo D" loading="lazy" />
         </div>
         <div class="gallery__item">
-          <img src="images/FoodStuffs/MenuItems/PineappleTaroBallShavedIce.JPG" alt="Shaved Ice Taro balls" loading="lazy" />
+          <img src="images/ATasteOfMicco/ATOM_E.JPG" alt="A Taste of Micco photo E" loading="lazy" />
         </div>
         <div class="gallery__item">
-          <img src="images/FoodStuffs/MenuItems/MixedBerryPancake.JPG" alt="Mixed Berry Pancake" loading="lazy" />
+          <img src="images/ATasteOfMicco/ATOM_F.JPG" alt="A Taste of Micco photo F" loading="lazy" />
+        </div>
+        <div class="gallery__item">
+          <img src="images/ATasteOfMicco/ATOM_G.JPG" alt="A Taste of Micco photo G" loading="lazy" />
+        </div>
+        <div class="gallery__item">
+          <img src="images/ATasteOfMicco/ATOM_H.jpeg" alt="A Taste of Micco photo H" loading="lazy" />
+        </div>
+        <div class="gallery__item">
+          <img src="images/ATasteOfMicco/ATOM_I.JPEG" alt="A Taste of Micco photo I" loading="lazy" />
         </div>
       </div>
     </section>
@@ -182,7 +199,7 @@
     <div class="container">
       <div class="footer__grid">
         <div>
-          <span class="footer__brand">Micco Cafe</span>
+          <span class="footer__brand"><img src="images/HorizLogo.png" alt="Micco Cafe" /></span>
           <p class="footer__tagline">A Taiwanese cafe and restaurant in Bayside, Queens — bringing authentic flavors and warm hospitality to New York.</p>
         </div>
         <div class="footer__col">
@@ -196,13 +213,14 @@
         </div>
         <div class="footer__col">
           <h4>Visit Us</h4>
-          <p>45-31A Bell Blvd<br/>Bayside, NY 11361<br/><br/>Mon – Fri: 8:00 AM – 9:30 PM<br/>Sat – Sun: 8:00 AM – 10:00 PM</p>
+          <p>45-31A Bell Blvd<br/>Bayside, NY 11361<br/><br/>Sun - Thurs: 8:30 AM – 10:00 PM<br/>Fri - Sat: 8:30 AM – 11:00 PM</p>
         </div>
       </div>
       <div class="footer__bottom">
+        <div class="footer__motif" aria-hidden="true"><span></span><span class="footer__motif-dot--large"></span><span></span></div>
         <span>© 2026 Micco Cafe. All rights reserved.</span>
         <div class="footer__social">
-          <a href="https://www.instagram.com/miccocafe" target="_blank" rel="noopener" aria-label="Micco Cafe on Instagram">Instagram</a>
+          <a href="https://www.instagram.com/micco.cafe/" target="_blank" rel="noopener" aria-label="Micco Cafe on Instagram">Instagram</a>
           <a href="https://www.facebook.com/miccocafe" target="_blank" rel="noopener" aria-label="Micco Cafe on Facebook">Facebook</a>
           <a href="https://www.yelp.com/biz/micco-cafe-bayside" target="_blank" rel="noopener" aria-label="Micco Cafe on Yelp">Yelp</a>
         </div>

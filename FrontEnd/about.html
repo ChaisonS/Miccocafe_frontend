@@ -12,7 +12,7 @@
   <!-- NAV -->
   <nav class="nav" role="navigation" aria-label="Main navigation">
     <div class="nav__inner">
-      <a href="index.html" class="nav__logo">Micco Cafe</a>
+      <a href="index.html" class="nav__logo" aria-label="Micco Cafe home"><img src="images/HorizLogo.png" alt="Micco Cafe" /></a>
       <ul class="nav__links">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html" class="active">About</a></li>
@@ -35,9 +35,9 @@
 
     <!-- PAGE HERO -->
     <div class="page-hero">
-      <span class="eyebrow">Taiwanese Cafe · Bayside, NY</span>
+      <span class="eyebrow">Bell BLVD. Bayside, NY</span>
       <h1>Our Story</h1>
-      <p>Authentic flavors, warm hospitality, and a place to belong</p>
+      <p class="page-hero__description">Authentic flavors, warm hospitality, and a place to belong</p>
     </div>
 
     <!-- STORY -->
@@ -46,7 +46,7 @@
         <div class="about-story">
           <div class="about-story__image">
             <img
-              src="images/Cafe/IMG_2752.JPG"
+              src="images/OurStory.JPEG"
               alt="Micco Cafe interior in Bayside, NY"
               loading="lazy"
             />
@@ -67,53 +67,29 @@
       <div class="container">
         <div class="staff__header">
           <span class="eyebrow">Fan Favorites</span>
-          <h2>Our Most Popular Items</h2>
+          <h2>Customer Photographs</h2>
           <div class="divider divider--center"></div>
-          <p style="text-align:center; margin-inline:auto; color:var(--color-taupe);">Some of the crowd-pleasers our guests keep coming back for.</p>
         </div>
-        <div class="staff__grid">
-          <div class="staff-card">
-            <div class="staff-card__image">
-              <img
-                src="images/FoodStuffs/MenuItems/VanillaWafflewich.JPG"
-                alt="Vanilla wafflewich from Micco Cafe"
-                loading="lazy"
-              />
+        <div class="photo-slots" aria-label="Photo collections">
+          <article class="photo-slot" data-photo-set="customerPhotos">
+            <div class="photo-slot__viewport" tabindex="0" aria-label="Lexi customer photos. Drag or click to change photos.">
+              <div class="photo-slot__track"></div>
+              <span class="photo-slot__credit">Photos by Lexi @lifewithlexixo</span>
+              <span class="photo-slot__hint" aria-hidden="true">DRAG</span>
             </div>
-            <div class="staff-card__body">
-              <h3>Vanilla Wafflewich</h3>
-              <span class="staff-card__role">Sweet Favorite</span>
-              <p>Golden, crispy, and packed with fluffy vanilla flavor — this waffle sandwich is one of our best-loved sweet treats.</p>
+          </article>
+          <article class="photo-slot" data-photo-set="instagramStoryPhotos">
+            <div class="photo-slot__viewport" tabindex="0" aria-label="Instagram story photos. Drag or click to change photos.">
+              <div class="photo-slot__track"></div>
+              <span class="photo-slot__hint" aria-hidden="true">DRAG</span>
             </div>
-          </div>
-          <div class="staff-card">
-            <div class="staff-card__image">
-              <img
-                src="images/FoodStuffs/MenuItems/StrawberryMatchaLatte.JPG"
-                alt="Strawberry matcha latte from Micco Cafe"
-                loading="lazy"
-              />
+          </article>
+          <article class="photo-slot" data-photo-set="influencerPhotos">
+            <div class="photo-slot__viewport photo-slot__viewport--empty" aria-label="Influencer photos, to be added">
+              <div class="photo-slot__track"></div>
+              <span class="photo-slot__placeholder">TBD</span>
             </div>
-            <div class="staff-card__body">
-              <h3>Strawberry Matcha Latte</h3>
-              <span class="staff-card__role">Signature Sip</span>
-              <p>Bright strawberry and earthy matcha come together in a refreshing drink that feels both indulgent and balanced.</p>
-            </div>
-          </div>
-          <div class="staff-card">
-            <div class="staff-card__image">
-              <img
-                src="images/FoodStuffs/MenuItems/LavaCake.JPEG"
-                alt="Lava cake dessert from Micco Cafe"
-                loading="lazy"
-              />
-            </div>
-            <div class="staff-card__body">
-              <h3>Lava Cake</h3>
-              <span class="staff-card__role">Dessert Classic</span>
-              <p>Warm, rich, and deeply chocolatey — this crowd favorite is the perfect finish to any meal or coffee run.</p>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -125,7 +101,7 @@
     <div class="container">
       <div class="footer__grid">
         <div>
-          <span class="footer__brand">Micco Cafe</span>
+          <span class="footer__brand"><img src="images/HorizLogo.png" alt="Micco Cafe" /></span>
           <p class="footer__tagline">A Taiwanese cafe and restaurant in Bayside, Queens — bringing authentic flavors and warm hospitality to New York.</p>
         </div>
         <div class="footer__col">
@@ -139,13 +115,14 @@
         </div>
         <div class="footer__col">
           <h4>Visit Us</h4>
-          <p>45-31A Bell Blvd<br/>Bayside, NY 11361<br/><br/>Mon – Fri: 8:00 AM – 9:30 PM<br/>Sat – Sun: 8:00 AM – 10:00 PM</p>
+          <p>45-31A Bell Blvd<br/>Bayside, NY 11361<br/><br/>Sun - Thurs: 8:30 AM – 10:00 PM<br/>Fri - Sat: 8:30 AM – 11:00 PM</p>
         </div>
       </div>
       <div class="footer__bottom">
+        <div class="footer__motif" aria-hidden="true"><span></span><span class="footer__motif-dot--large"></span><span></span></div>
         <span>© 2026 Micco Cafe. All rights reserved.</span>
         <div class="footer__social">
-          <a href="https://www.instagram.com/miccocafe" target="_blank" rel="noopener" aria-label="Micco Cafe on Instagram">Instagram</a>
+          <a href="https://www.instagram.com/micco.cafe/" target="_blank" rel="noopener" aria-label="Micco Cafe on Instagram">Instagram</a>
           <a href="https://www.facebook.com/miccocafe" target="_blank" rel="noopener" aria-label="Micco Cafe on Facebook">Facebook</a>
           <a href="https://www.yelp.com/biz/micco-cafe-bayside" target="_blank" rel="noopener" aria-label="Micco Cafe on Yelp">Yelp</a>
         </div>

@@ -13,6 +13,43 @@ const REVEAL_DURATION  = 200;    // ms for fade-in animations
 const STAGGER_DELAY    = 40;     // ms between staggered card reveals
 const NAV_OBSERVER_ROOT_MARGIN = '-30% 0px -60% 0px';
 
+const customerPhotos = [
+  {
+    src: 'images/CustomerPhotos/LEXIPHOTO_1.JPG',
+    alt: 'Customer photo by Lexi'
+  },
+  {
+    src: 'images/CustomerPhotos/LEXIPHOTO_2.JPG',
+    alt: 'Customer photo by Lexi'
+  },
+  {
+    src: 'images/CustomerPhotos/LEXIPHOTO_3.JPG',
+    alt: 'Customer photo by Lexi'
+  },
+  {
+    src: 'images/CustomerPhotos/LEXIPHOTO_4.JPG',
+    alt: 'Customer photo by Lexi'
+  },
+  {
+    src: 'images/CustomerPhotos/LEXIPHOTO_5.JPG',
+    alt: 'Customer photo by Lexi'
+  }
+];
+
+const instagramStoryPhotos = [
+  { src: 'images/ATasteOfMicco/ATOM_A.jpeg', alt: 'Instagram story photo A' },
+  { src: 'images/ATasteOfMicco/ATOM_B.JPG', alt: 'Instagram story photo B' },
+  { src: 'images/ATasteOfMicco/ATOM_C.jpeg', alt: 'Instagram story photo C' },
+  { src: 'images/ATasteOfMicco/ATOM_D.JPG', alt: 'Instagram story photo D' },
+  { src: 'images/ATasteOfMicco/ATOM_E.JPG', alt: 'Instagram story photo E' },
+  { src: 'images/ATasteOfMicco/ATOM_F.JPG', alt: 'Instagram story photo F' },
+  { src: 'images/ATasteOfMicco/ATOM_G.JPG', alt: 'Instagram story photo G' },
+  { src: 'images/ATasteOfMicco/ATOM_H.jpeg', alt: 'Instagram story photo H' },
+  { src: 'images/ATasteOfMicco/ATOM_I.JPEG', alt: 'Instagram story photo I' }
+];
+
+const influencerPhotos = [];
+
 document.addEventListener('DOMContentLoaded', () => {
 
   /* ── 1. MOBILE NAV TOGGLE ───────────────────────────── */
@@ -87,7 +124,126 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  /* ── 5. HERO CONTENT ENTRANCE ───────────────────────── */
+  /* ── 5. INDEPENDENT PHOTO SLOTS ────────────────────── */
+  const photoSets = { customerPhotos, instagramStoryPhotos, influencerPhotos };
+  document.querySelectorAll('.photo-slot').forEach((slot) => {
+    const photos = photoSets[slot.dataset.photoSet] || [];
+    const viewport = slot.querySelector('.photo-slot__viewport');
+    const track = slot.querySelector('.photo-slot__track');
+    if (!viewport || !track || photos.length === 0) return;
+
+    let currentPhoto = 0;
+    let startX = 0;
+    let dragged = false;
+    let isAnimating = false;
+    let activeImage;
+    let nextImage;
+
+    photos.forEach((photo) => {
+      const card = document.createElement('div');
+      card.className = 'photo-slot__card';
+      const image = document.createElement('img');
+      image.className = 'photo-slot__slide';
+      image.src = photo.src;
+      image.alt = photo.alt;
+      image.loading = 'lazy';
+      image.draggable = false;
+      const fold = document.createElement('span');
+      fold.className = 'photo-slot__fold';
+      fold.setAttribute('aria-hidden', 'true');
+      card.append(image, fold);
+      track.append(card);
+    });
+    const images = [...track.querySelectorAll('.photo-slot__slide')];
+    activeImage = images[0];
+    activeImage.classList.add('is-current');
+    activeImage.parentElement.classList.add('is-current');
+    if (images[1]) {
+      images[1].parentElement.style.opacity = '1';
+      images[1].parentElement.style.transform = 'translate(0, 0) rotate(0)';
+    }
+
+    const advancePhoto = (direction) => {
+      if (isAnimating || images.length < 2) return;
+      isAnimating = true;
+      const nextIndex = (currentPhoto + direction + photos.length) % photos.length;
+      nextImage = images[nextIndex];
+      const activeCard = activeImage.parentElement;
+      const nextCard = nextImage.parentElement;
+      nextImage.style.transition = 'none';
+      nextImage.style.opacity = '1';
+      nextCard.style.transition = 'none';
+      nextCard.style.transform = 'translate(0, 0) rotate(0)';
+      nextCard.style.opacity = '1';
+      requestAnimationFrame(() => {
+        activeCard.style.transition = 'transform 0.4s cubic-bezier(.55,.06,.68,.19), opacity 0.4s ease';
+        nextCard.style.transition = 'transform 0.4s cubic-bezier(.22,.61,.36,1)';
+        activeCard.style.transform = 'translate(-115%, 35%) rotate(-12deg)';
+        activeCard.style.opacity = '0';
+      });
+      window.setTimeout(() => {
+        activeCard.style.transition = 'none';
+        activeCard.style.transform = 'translateX(105%) rotate(8deg)';
+        activeCard.style.opacity = '0';
+        activeImage.classList.remove('is-current');
+        activeCard.classList.remove('is-current');
+        nextCard.style.cssText = '';
+        nextImage.classList.add('is-current');
+        nextCard.classList.add('is-current');
+        activeImage = nextImage;
+        currentPhoto = nextIndex;
+        isAnimating = false;
+      }, 430);
+    };
+
+    viewport.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      startX = event.clientX;
+      viewport.dataset.startY = event.clientY;
+      dragged = false;
+      activeImage.parentElement.style.transition = 'none';
+      viewport.setPointerCapture(event.pointerId);
+    });
+    viewport.addEventListener('pointermove', (event) => {
+      if (isAnimating || !viewport.hasPointerCapture(event.pointerId)) return;
+      const distance = event.clientX - startX;
+      const verticalDistance = event.clientY - Number(viewport.dataset.startY);
+      if (Math.abs(distance) < 4 && Math.abs(verticalDistance) < 4) return;
+      dragged = true;
+      const progress = Math.min(Math.max((-distance + verticalDistance) / (viewport.clientWidth * 1.2), 0), 1);
+      const nextIndex = (currentPhoto + 1) % photos.length;
+      nextImage = images[nextIndex];
+      nextImage.style.transition = 'none';
+      nextImage.parentElement.style.transition = 'none';
+      nextImage.parentElement.style.transform = 'translate(0, 0) rotate(0)';
+      nextImage.style.opacity = '1';
+      activeImage.parentElement.style.transform = `translate(${distance}px, ${verticalDistance}px) rotate(${(-distance + verticalDistance) / viewport.clientWidth * -8}deg)`;
+      activeImage.style.opacity = String(1 - progress * 0.35);
+    });
+    viewport.addEventListener('pointerup', (event) => {
+      if (isAnimating) return;
+      const distance = event.clientX - startX;
+      const verticalDistance = event.clientY - Number(viewport.dataset.startY);
+      if (-distance + verticalDistance > 50) {
+        advancePhoto(1);
+      } else {
+        activeImage.parentElement.style.transition = 'none';
+        activeImage.parentElement.style.transform = '';
+        activeImage.style.opacity = '1';
+        if (nextImage && dragged) nextImage.parentElement.style.cssText = '';
+        if (!dragged) advancePhoto(1);
+      }
+      viewport.releasePointerCapture(event.pointerId);
+    });
+    viewport.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        advancePhoto(1);
+      }
+    });
+  });
+
+  /* ── 6. HERO CONTENT ENTRANCE ───────────────────────── */
   const heroContent = document.querySelector('.hero__content');
   if (heroContent) {
     heroContent.style.opacity = '0';
@@ -99,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ── 6. PAGE HERO ENTRANCE (inner pages) ────────────── */
+  /* ── 7. PAGE HERO ENTRANCE (inner pages) ────────────── */
   const pageHero = document.querySelector('.page-hero');
   if (pageHero) {
     [...pageHero.children].forEach((child, i) => {
@@ -113,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ── 7. SCROLL REVEAL ───────────────────────────────── */
+  /* ── 8. SCROLL REVEAL ───────────────────────────────── */
   /*
      Add the class "reveal" to any element you want to animate in.
      Cards below are auto-detected; for one-off elements add class="reveal" in HTML.
@@ -121,6 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const REVEAL_SELECTORS = [
     '.testimonial-card',
     '.staff-card',
+    '.photo-slot',
     '.value-item',
     '.visit-note',
     '.gallery__item',
@@ -165,7 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ── 8. MENU STICKY NAV (menu page) ────────────────── */
+  /* ── 9. MENU STICKY NAV (menu page) ────────────────── */
   const menuSections = document.querySelectorAll('.menu-section');
   const catLinks     = document.querySelectorAll('.menu-cat-link');
   if (menuSections.length > 0 && catLinks.length > 0) {
