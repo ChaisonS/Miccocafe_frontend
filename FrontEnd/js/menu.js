@@ -72,11 +72,14 @@ function folderItem(folder, filename) {
     .split(' ')
     .map(word => word ? word[0].toUpperCase() + word.slice(1) : word)
     .join(' ');
+  const imageFilename = ['03_flavored latte.JPG', '06_coconut latte.JPG'].includes(filename)
+    ? '02_latte.JPG'
+    : filename;
   return {
     name,
     desc: '',
     price: 'TBD',
-    img: `images/Menu/${MENU_FOLDER_PATHS[folder]}/${filename}`,
+    img: `images/Menu/${MENU_FOLDER_PATHS[folder]}/${imageFilename}`,
     imgAlt: name,
     tags: [],
     hot: hotMenuNames.has(name.toLowerCase()),
@@ -125,7 +128,7 @@ const MENU_PDF_URL = 'menu.pdf';
 function menuItemTemplate(item) {
   const tags = item.hot ? [...(item.tags || []), 'hot'] : (item.tags || []);
   const tagsHTML = tags.length
-    ? `<div class="menu-item__tags">${tags.map(t => `<span class="menu-tag">${t}</span>`).join('')}</div>`
+    ? `<div class="menu-item__tags">${tags.map(t => `<span class="menu-tag">${t === 'hot' ? 'Ice | Hot' : t}</span>`).join('')}</div>`
     : '';
 
   return `

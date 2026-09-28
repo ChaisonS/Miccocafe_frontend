@@ -6,10 +6,10 @@ window.MENU_DATA = [
     items: [
       { name: 'Americano', desc: 'Bold espresso with hot water.', price: 'TBD', img: 'images/Menu/Coffee/01_americano.JPG', imgAlt: 'Americano', tags: [], hot: true },
       { name: 'Latte', desc: 'Smooth and creamy classic latte.', price: 'TBD', img: 'images/Menu/Coffee/02_latte.JPG', imgAlt: 'Latte', tags: ['classic'], hot: true },
-      { name: 'Flavored Latte', desc: 'A latte with a house flavor.', price: 'TBD', img: 'images/Menu/Coffee/03_flavored latte.JPG', imgAlt: 'Flavored latte', tags: [], hot: true },
+      { name: 'Flavored Latte', desc: 'A latte with a house flavor.', price: 'TBD', img: 'images/Menu/Coffee/02_latte.JPG', imgAlt: 'Flavored latte', tags: [], hot: true },
       { name: 'Cappuccino', desc: 'Espresso with steamed milk and foam.', price: 'TBD', img: 'images/Menu/Coffee/04_cappucino.png', imgAlt: 'Cappuccino', tags: [] },
       { name: 'Cortado', desc: 'A richer, balanced espresso shot.', price: 'TBD', img: 'images/Menu/Coffee/05_cortado.jpg', imgAlt: 'Cortado', tags: [], hot: true },
-      { name: 'Coconut Latte', desc: 'Smooth latte with coconut flavor.', price: 'TBD', img: 'images/Menu/Coffee/06_coconut latte.JPG', imgAlt: 'Coconut latte', tags: [], hot: true },
+      { name: 'Coconut Latte', desc: 'Smooth latte with coconut flavor.', price: 'TBD', img: 'images/Menu/Coffee/02_latte.JPG', imgAlt: 'Coconut latte', tags: [], hot: true },
       { name: 'Mocha', desc: 'Espresso and chocolate blended with milk.', price: 'TBD', img: 'images/Menu/Coffee/07_mocha.png', imgAlt: 'Mocha', tags: [], hot: true },
       { name: 'Caramel Macchiato', desc: 'Sweet, creamy caramel espresso drink.', price: 'TBD', img: 'images/Menu/Coffee/08_caramel macchiato.png', imgAlt: 'Caramel macchiato', tags: [], hot: true },
       { name: 'Brown Sugar Oatmilk Espresso', desc: 'House favorite espresso drink.', price: 'TBD', img: 'images/Menu/Coffee/09_brown_sugar_oatmilk_espresso.JPG', imgAlt: 'Brown sugar oatmilk espresso', tags: ['popular'], hot: true },
