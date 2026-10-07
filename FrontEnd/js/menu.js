@@ -246,44 +246,9 @@ function getActiveFoodSection(category) {
 
 function renderFoodSubsectionControls(category) {
   const controls = document.getElementById('menu-subsection-controls');
-  if (!controls) return;
-
-  if (category.id !== 'food' || !category.sections || !category.sections.length) {
+  if (controls) {
     controls.innerHTML = '';
-    return;
   }
-
-  let select = controls.querySelector('select');
-  if (!select) {
-    controls.innerHTML = `
-      <label class="menu-subsection-picker">
-        <span>Browse</span>
-        <select aria-label="Food subsections"></select>
-      </label>
-    `;
-    select = controls.querySelector('select');
-    select.addEventListener('change', (event) => {
-      selectedFoodSection = event.target.value;
-      const current = MENU.find(cat => cat.id === 'food');
-      if (current) {
-        const grid = document.getElementById('menu-grid');
-        grid.innerHTML = renderCategoryItems(current);
-
-        const cards = Array.from(grid.querySelectorAll('.menu-item'));
-        animateIn(cards, 'right');
-
-        const nextSelect = document.querySelector('#menu-subsection-controls select');
-        if (nextSelect) nextSelect.value = selectedFoodSection;
-      }
-    });
-  }
-
-  const options = category.sections.map(section => `
-    <option value="${section.label}" ${section.label === selectedFoodSection ? 'selected' : ''}>${section.label}</option>
-  `).join('');
-
-  select.innerHTML = options;
-  select.value = selectedFoodSection;
 }
 
 function renderCategoryItems(category) {
@@ -300,6 +265,29 @@ function renderCategoryItems(category) {
   return category.items.map(menuItemTemplate).join('');
 }
 
+function updateDropdownActive() {
+  document.querySelectorAll('.menu-dropdown__item').forEach(item => {
+    item.classList.toggle('active', item.dataset.section === selectedFoodSection);
+  });
+}
+
+function selectFoodSection(label, foodIndex) {
+  selectedFoodSection = label;
+
+  if (currentIndex !== foodIndex) {
+    switchCategory(foodIndex);
+  } else {
+    const grid = document.getElementById('menu-grid');
+    const category = MENU[foodIndex];
+    if (!category) return;
+
+    grid.innerHTML = renderCategoryItems(category);
+    animateIn(Array.from(grid.querySelectorAll('.menu-item')), 'right');
+  }
+
+  updateDropdownActive();
+}
+
 function renderCategory(category) {
   document.getElementById('menu-eyebrow').textContent = category.eyebrow;
   document.getElementById('menu-title').textContent = category.label;
@@ -307,6 +295,7 @@ function renderCategory(category) {
   const grid = document.getElementById('menu-grid');
   grid.innerHTML = renderCategoryItems(category);
   renderFoodSubsectionControls(category);
+  updateDropdownActive();
 }
 
 
@@ -381,6 +370,7 @@ function switchCategory(newIndex) {
   // Animate new cards in
   const newCards = Array.from(grid.querySelectorAll('.menu-item'));
   animateIn(newCards, direction);
+  updateDropdownActive();
 }
 
 
@@ -390,15 +380,55 @@ function switchCategory(newIndex) {
 document.addEventListener('DOMContentLoaded', () => {
   const tabBar  = document.querySelector('.menu-tabs');
 
-  // Build tabs
   MENU.forEach((category, i) => {
     const btn = document.createElement('button');
     btn.className   = 'menu-tab' + (i === 0 ? ' active' : '');
     btn.textContent = category.label;
     btn.setAttribute('role', 'tab');
     btn.setAttribute('aria-selected', i === 0);
-    btn.addEventListener('click', () => switchCategory(i));
-    tabBar.appendChild(btn);
+
+    if (category.sections && category.sections.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'menu-tab-wrap';
+
+      const dropdown = document.createElement('div');
+      dropdown.className = 'menu-tab-dropdown';
+
+      category.sections.forEach(section => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'menu-dropdown__item';
+        item.dataset.section = section.label;
+        item.textContent = section.label;
+        item.addEventListener('click', () => {
+          selectFoodSection(section.label, i);
+          wrap.classList.remove('open');
+        });
+        dropdown.appendChild(item);
+      });
+
+      btn.addEventListener('click', () => {
+        if (currentIndex !== i) {
+          switchCategory(i);
+        }
+        wrap.classList.toggle('open');
+      });
+
+      wrap.appendChild(btn);
+      wrap.appendChild(dropdown);
+      tabBar.appendChild(wrap);
+    } else {
+      btn.addEventListener('click', () => switchCategory(i));
+      tabBar.appendChild(btn);
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    document.querySelectorAll('.menu-tab-wrap.open').forEach(wrap => {
+      if (!wrap.contains(event.target)) {
+        wrap.classList.remove('open');
+      }
+    });
   });
 
   const pdfLink = document.createElement('a');
@@ -417,4 +447,5 @@ document.addEventListener('DOMContentLoaded', () => {
   const grid = document.getElementById('menu-grid');
   const firstCards = Array.from(grid.querySelectorAll('.menu-item'));
   animateIn(firstCards, 'right');
+  updateDropdownActive();
 });

@@ -668,14 +668,23 @@ p  {
 /* Tab bar */
 .menu-tabs {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0;
-  overflow: hidden;
+  overflow: visible;
   scrollbar-width: none;
   border-bottom: 1px solid var(--color-warm-cream);
   margin-bottom: 52px;
 }
 .menu-tabs::-webkit-scrollbar { display: none; }
+
+.menu-tab-wrap {
+  position: relative;
+  display: flex;
+}
+
+.menu-tab-wrap > .menu-tab {
+  flex: 1;
+}
 
 .menu-tab {
   width: 100%;
@@ -711,6 +720,49 @@ p  {
 }
 .menu-tab:focus {
   outline: 2px solid var(--color-espresso);
+}
+
+.menu-tab-dropdown {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-white);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  z-index: 50;
+}
+.menu-tab-wrap:hover .menu-tab-dropdown,
+.menu-tab-wrap:focus-within .menu-tab-dropdown,
+.menu-tab-wrap.open .menu-tab-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.menu-dropdown__item {
+  padding: 0.8rem 1.1rem;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-espresso);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition), font-weight var(--transition);
+}
+.menu-dropdown__item:hover,
+.menu-dropdown__item.active {
+  background: rgba(0, 0, 0, 0.05);
+  font-weight: 600;
 }
 
 /* Section label */
