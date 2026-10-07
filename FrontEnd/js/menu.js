@@ -31,9 +31,9 @@ const MENU_FOLDER_FILES = {
   matcha: `01_matcha_tea.JPG|02_matcha_latte.JPG|03_micco_matcha.JPG|04_brown_sugar_matcha_latte.JPG|05_strawberry_matcha_latte.JPG|06_mango_matcha_latte.JPG|07_peach_matcha_yakult.JPG|08_Tai_Tea_Matcha.JPG`,
   frozen: `01_GrapeSlushie.JPG|02_mango_coconut_smoothie.JPG|03_pina_coconut_smoothie.JPG|04_ThaiTeaFrappe.JPG|05_MatchaFrappe.JPG|06_coffee_frappe.JPG|07_chocolate_frappe.JPG`,
   miccoSpecials: `01_CrèmeBrûléeBrownSugarBobaLatte.JPG|02_mango_sago.JPG|03_GreenBeanSlush.JPG|04_black_tea_float.JPG|05_mango_float.JPG|06_coffee_float.JPG|07_espresso_float.JPG|08_golden_mango_ade.JPEG|09_pineapple_paradise_ade.JPEG|10_okinawa_sparkling_lemonade.JPEG|11_pink_citrus_ade.JPEG|12_purple_berry_ade.JPEG`,
-  breakfast: `01_breakfast_roll_(bacon_ham_avocado).png|02_meat_floss_breakfast_roll.png|03_ham_micco_platter.JPG|04_bacon_micco_platter.JPG|05_sausage_micco_platter.JPG|06_avocado_micco_platter.JPG|07_omelette.png|08_Strawberry_Jam_Fluffy_Pancake.png|09_blueberry_fluffy_pancakes.png|10_Custard_French_Toast.png|11_breakfast_waffle.png|12_breakfast_waffle_w_mixed_berries.png`,
+  breakfast: `01_breakfast_roll_(bacon_ham_avocado).png|02_meat_floss_breakfast_roll.png|03_ham_micco_platter.JPG|04_bacon_micco_platter.JPG|05_sausage_micco_platter.JPG|06_avocado_micco_platter.JPG|07_omelette.png|08_Strawberry_Jam_Fluffy_Pancake.png|09_blueberry_fluffy_pancakes.png|10_Custard_French_Toast.png|11_breakfast_waffle.png|12_breakfast_waffle_w_mixed_berries.png|13_chicken_salad_on_waffle.JPEG`,
   asianBreakfast: `01_bacon_breakfast_sandwich.JPG|02_ham_breakfast_sandwich.JPG|03_tuna_breakfast_sandwich.JPG|04_dan_bing.png|05_fan_tuan.png`,
-  food: `01_garden_salad.png|02_grated_egg_salad.png|03_micco_salad.png|04_harvest_chicken_bowl.png|05_balsamic_avocado_toasts.png|06__street_corn_avocado_toast.png|07_caprese_avocado_toasts.png|08_chili_egg_avocado_toasts.png|09_breakfast_avocado_toasts.png|10_salmon_avocado_toast.png|11_Spicy_Chicken_Fajita_Panini.png|12_Pesto_Chicken_Panini.png|13_Chipotle_Chicken_Panini.png|14_Chicken_Salad_w_Lettuce_on_Croissant_specialty_sandwich.png|15_Ham_Swiss_Cheese_w_Lettuce_on_Croissant_specialty_sandwich.png|16_Turkey_Swiss_Cheese_w_Lettuce_on_Croissant_specialty_sandwich.png|17_egg_white_avocado_w_arugula_crossaint.png|18_BLT.png|19_Grilled_Cheese_Sandwich.png|21_Crispy_chicken_tenders_6pcs.jpg|22_crispy_chicken_tenders_combo_3pcs.jpg|23_chicken_salad_on_waffle.JPEG|23_garlic_waffle_fries.JPG|24_Onion_rings.jpg|25_french_fries.jpg|26_Sweet_potato_fries_with_plumb_powder.JPG`,
+  food: `01_garden_salad.png|02_grated_egg_salad.png|03_micco_salad.png|04_harvest_chicken_bowl.png|05_balsamic_avocado_toasts.png|06__street_corn_avocado_toast.png|07_caprese_avocado_toasts.png|08_chili_egg_avocado_toasts.png|09_breakfast_avocado_toasts.png|10_salmon_avocado_toast.png|11_Spicy_Chicken_Fajita_Panini.png|12_Pesto_Chicken_Panini.png|13_Chipotle_Chicken_Panini.png|14_Chicken_Salad_w_Lettuce_on_Croissant_specialty_sandwich.png|15_Ham_Swiss_Cheese_w_Lettuce_on_Croissant_specialty_sandwich.png|16_Turkey_Swiss_Cheese_w_Lettuce_on_Croissant_specialty_sandwich.png|17_egg_white_avocado_w_arugula_crossaint.png|18_BLT.png|19_Grilled_Cheese_Sandwich.png|21_Crispy_chicken_tenders_6pcs.jpg|22_crispy_chicken_tenders_combo_3pcs.jpg|23_garlic_waffle_fries.JPG|24_Onion_rings.jpg|25_french_fries.jpg|26_Sweet_potato_fries_with_plumb_powder.JPG`,
   dessert: `01_Mixed_Berries_Waffle_Sundae.png|02_Matcha_Waffle_Sundae.png|03_Salted_Caramel_Brownie_Waffle_Sundae.png|04_Banana_and_Strawberry_Waffle_Sundae.png|05_lava_cake_USE.JPEG|06_Nutella_Strawberry_Rectangle_Waffle.png|07_Strawberry_Banana_Rectangle_Waffle.png`,
   asianDessert: `01_peanut_douhua.JPG|02_boba_douhua.JPG|03_SnowPearSoup.JPG|04_taro_coconut_sago.png|05_red_bean_taro_ball_shaved_ice.JPG|06_boba_taro_ball_shaved_ice.JPG|07_grass_jelly_taro_ball_shaved_ice.JPG|08_peanut_shaved_ice.png|09_pineapple_taro_ball_shaved_ice.JPG|10_Hot_Grass_Jelly_2.jpg`,
 };
@@ -61,10 +61,40 @@ const hotMenuNames = new Set([
   'strawberry matcha latte', 'thai tea matcha', 'micco matcha', 'tai tea matcha'
 ]);
 
+// Add any custom display names here for filenames that do not parse cleanly.
+// Key = filename without extension and number prefix, lowercased with punctuation removed.
+const MANUAL_MENU_NAMES = {
+  earlgreymilktea: 'Earl Grey Milk Tea',
+  jasminemilktea: 'Jasmine Milk Tea',
+  rubyredmilktea: 'Ruby Red Milk Tea',
+  roastedoolongmilktea: 'Roasted Oolong Milk Tea',
+  whitepeachmilktea: 'White Peach Milk Tea',
+  taromilktea: 'Taro Milk Tea',
+  thaithea: 'Thai Tea',
+  jasminegreentea: 'Jasmine Green Tea',
+  taiteamatcha: 'Thai Tea Matcha',
+  miccomatcha: 'Micco Matcha Latte',
+  lavacakeuse: 'Lava Cake',
+  chickensaladonwaffle: 'Chicken Salad on Waffle',
+};
+
+const MANUAL_MENU_IMAGES = {
+  chickensaladonwaffle: 'images/Menu/8_Food/23_chicken_salad_on_waffle.JPEG',
+};
+
 function folderItem(folder, filename) {
-  const name = filename
+  const baseName = filename
     .replace(/\.[^.]+$/, '')
-    .replace(/^\d+[_-]?/, '')
+    .replace(/^\d+[_-]?/, '');
+
+  const normalizedKey = baseName
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+
+  const manualName = MANUAL_MENU_NAMES[normalizedKey];
+  const manualImage = MANUAL_MENU_IMAGES[normalizedKey];
+
+  const name = manualName || baseName
     .replace(/[()]/g, '')
     .replace(/[_-]+/g, ' ')
     .replace(/([\p{Ll}])([\p{Lu}])/gu, '$1 $2')
@@ -75,11 +105,13 @@ function folderItem(folder, filename) {
   const imageFilename = ['03_flavored latte.JPG', '06_coconut latte.JPG'].includes(filename)
     ? '02_latte.JPG'
     : filename;
+  const imagePath = manualImage || `images/Menu/${MENU_FOLDER_PATHS[folder]}/${imageFilename}`;
+
   return {
     name,
     desc: '',
     price: 'TBD',
-    img: `images/Menu/${MENU_FOLDER_PATHS[folder]}/${imageFilename}`,
+    img: imagePath,
     imgAlt: name,
     tags: [],
     hot: hotMenuNames.has(name.toLowerCase()),
@@ -88,6 +120,54 @@ function folderItem(folder, filename) {
 
 function folderItems(folder) {
   return MENU_FOLDER_FILES[folder].split('|').map(filename => folderItem(folder, filename));
+}
+
+function normalizeMenuKeyword(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+const FOOD_SECTIONS = [
+  { label: 'Salads', keywords: ['salad', 'garden salad', 'micco salad', 'grated egg salad', 'harvest chicken bowl'] },
+  { label: 'Avocado Toast', keywords: ['avocado toast', 'avocado'] },
+  { label: 'Panini', keywords: ['panini'] },
+  { label: 'Specialty Sandwiches', keywords: ['sandwich', 'croissant', 'crossaint', 'blt', 'ham swiss', 'turkey swiss', 'chicken salad', 'egg white avocado with arugula', 'chicken salad with lettuce on croissant', 'egg white avocado with arugula crossaint'] },
+];
+
+const FOOD_SECTION_OVERRIDES = {
+  'chicken salad with lettuce on croissant specialty sandwich': 'Specialty Sandwiches',
+  'egg white avocado with arugula croissant': 'Specialty Sandwiches',
+  'egg white avocado with arugula crossaint': 'Specialty Sandwiches',
+};
+
+function buildFoodSections(items) {
+  const groups = FOOD_SECTIONS.map(section => ({ ...section, items: [] }));
+  const leftovers = [];
+
+  items.forEach(item => {
+    const haystack = normalizeMenuKeyword(item.name);
+    const exactOverride = FOOD_SECTION_OVERRIDES[haystack];
+    const targetSection = exactOverride
+      ? groups.find(section => section.label === exactOverride)
+      : groups.find(section =>
+          section.keywords.some(keyword => {
+            const parts = normalizeMenuKeyword(keyword).split(' ');
+            const includesAllParts = parts.every(part => haystack.includes(part));
+            const isPlainSalad = section.label === 'Salads' && /sandwich|croissant|crossaint/.test(haystack);
+            return includesAllParts && !isPlainSalad;
+          })
+        );
+
+    if (targetSection) {
+      targetSection.items.push(item);
+      return;
+    }
+
+    leftovers.push(item);
+  });
+
+  const validGroups = groups.filter(group => group.items.length);
+  if (leftovers.length) validGroups.push({ label: 'Fried', items: leftovers });
+  return validGroups;
 }
 
 const MENU_DEFINITIONS = [
@@ -101,7 +181,7 @@ const MENU_DEFINITIONS = [
   { id: 'food', label: 'Food', folder: 'food' },
   { id: 'dessert', label: 'Dessert', folder: 'dessert' },
   { id: 'asian-dessert', label: 'Asian Dessert', folder: 'asianDessert' },
-  { id: 'new-items', label: 'New Items', sources: ['frozen'] },
+  { id: 'new-items', label: 'New Items', items: [] },
 ];
 
 const MENU = MENU_DEFINITIONS.map(definition => {
@@ -109,13 +189,16 @@ const MENU = MENU_DEFINITIONS.map(definition => {
     ? definition.sources.map(sourceId => sourceById.get(sourceId)).filter(Boolean)
     : [];
 
+  const items = definition.folder
+    ? folderItems(definition.folder)
+    : sourceCategories.flatMap(category => category.items);
+
   return {
     id: definition.id,
     label: definition.label,
     eyebrow: definition.label,
-    items: definition.folder
-      ? folderItems(definition.folder)
-      : sourceCategories.flatMap(category => category.items),
+    items,
+    sections: definition.id === 'food' ? buildFoodSections(items) : undefined,
   };
 });
 
@@ -144,6 +227,86 @@ function menuItemTemplate(item) {
       </div>
     </div>
   `;
+}
+
+let selectedFoodSection = 'Salads';
+
+function getActiveFoodSection(category) {
+  if (!category || category.id !== 'food' || !category.sections || !category.sections.length) {
+    return null;
+  }
+
+  const hasSelectedSection = category.sections.some(section => section.label === selectedFoodSection);
+  if (!hasSelectedSection) {
+    selectedFoodSection = category.sections[0].label;
+  }
+
+  return category.sections.find(section => section.label === selectedFoodSection) || category.sections[0];
+}
+
+function renderFoodSubsectionControls(category) {
+  const controls = document.getElementById('menu-subsection-controls');
+  if (!controls) return;
+
+  if (category.id !== 'food' || !category.sections || !category.sections.length) {
+    controls.innerHTML = '';
+    return;
+  }
+
+  let select = controls.querySelector('select');
+  if (!select) {
+    controls.innerHTML = `
+      <label class="menu-subsection-picker">
+        <span>Browse</span>
+        <select aria-label="Food subsections"></select>
+      </label>
+    `;
+    select = controls.querySelector('select');
+    select.addEventListener('change', (event) => {
+      selectedFoodSection = event.target.value;
+      const current = MENU.find(cat => cat.id === 'food');
+      if (current) {
+        const grid = document.getElementById('menu-grid');
+        grid.innerHTML = renderCategoryItems(current);
+
+        const cards = Array.from(grid.querySelectorAll('.menu-item'));
+        animateIn(cards, 'right');
+
+        const nextSelect = document.querySelector('#menu-subsection-controls select');
+        if (nextSelect) nextSelect.value = selectedFoodSection;
+      }
+    });
+  }
+
+  const options = category.sections.map(section => `
+    <option value="${section.label}" ${section.label === selectedFoodSection ? 'selected' : ''}>${section.label}</option>
+  `).join('');
+
+  select.innerHTML = options;
+  select.value = selectedFoodSection;
+}
+
+function renderCategoryItems(category) {
+  if (category.id === 'food' && category.sections && category.sections.length) {
+    const activeSection = getActiveFoodSection(category);
+    return `
+      <div class="menu-section">
+        <h3 class="menu-section__title">${activeSection.label}</h3>
+        <div class="menu-section__grid">${activeSection.items.map(menuItemTemplate).join('')}</div>
+      </div>
+    `;
+  }
+
+  return category.items.map(menuItemTemplate).join('');
+}
+
+function renderCategory(category) {
+  document.getElementById('menu-eyebrow').textContent = category.eyebrow;
+  document.getElementById('menu-title').textContent = category.label;
+
+  const grid = document.getElementById('menu-grid');
+  grid.innerHTML = renderCategoryItems(category);
+  renderFoodSubsectionControls(category);
 }
 
 
@@ -211,9 +374,7 @@ function switchCategory(newIndex) {
 
   // Swap content
   const category = MENU[newIndex];
-  document.getElementById('menu-eyebrow').textContent = category.eyebrow;
-  document.getElementById('menu-title').textContent   = category.label;
-  grid.innerHTML = category.items.map(menuItemTemplate).join('');
+  renderCategory(category);
 
   currentIndex = newIndex;
 
@@ -250,12 +411,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Render first category (no animation on first load)
   const first = MENU[0];
-  document.getElementById('menu-eyebrow').textContent = first.eyebrow;
-  document.getElementById('menu-title').textContent   = first.label;
-  const grid = document.getElementById('menu-grid');
-  grid.innerHTML = first.items.map(menuItemTemplate).join('');
+  renderCategory(first);
 
   // Fly first cards in from the right on page load
+  const grid = document.getElementById('menu-grid');
   const firstCards = Array.from(grid.querySelectorAll('.menu-item'));
   animateIn(firstCards, 'right');
 });
