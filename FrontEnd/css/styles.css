@@ -13,6 +13,15 @@ If you want to know what you're editing, all the things used here are used in ea
 /* --- Google Fonts --- */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500&family=Noto+Serif+ExtraCondensed:wght@800&family=Courier+Prime:wght@400;700&display=swap');
 
+/* --- Hero title font: ITC Symbol Std Medium (files in /fonts) --- */
+@font-face {
+  font-family: 'ITC Symbol Std';
+  src: url('../fonts/ITCSymbolStd-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* --- CSS Variables / Design Tokens --- */
 :root {
   --color-white:       #FFFFFF;
@@ -25,6 +34,7 @@ If you want to know what you're editing, all the things used here are used in ea
   --font-display: 'DM Serif Display', Georgia, serif;
   --font-body:    'Jost', system-ui, sans-serif;
   --font-utility: 'Courier Prime', 'Courier New', monospace;
+  --font-hero:    'ITC Symbol Std', 'DM Serif Display', Georgia, serif;
 
   --max-width: 1100px;
   --nav-height: 72px;
@@ -285,14 +295,13 @@ p  {
   text-align: center;
 }
 .hero__content h1 {
-  font-family: var(--font-display);
+  font-family: var(--font-hero);
   font-size: clamp(3rem, 10vw, 8rem);
   color: var(--color-white);
-  font-weight: 600;
+  font-weight: 500;
   font-style: normal;
   letter-spacing: 0.16em;
   margin-bottom: 12px;
-  transform: scaleY(1.12);
 }
 .hero__tagline {
   margin-inline: auto;
@@ -773,6 +782,32 @@ p  {
   font-size: clamp(1.8rem, 3vw, 2.8rem);
   font-style: italic;
 }
+/* Serving hours next to the divider (Breakfast, Asian Breakfast, Food).
+   The row is exactly as tall as the divider line (1px) and the time is
+   positioned beside it, so spacing is identical on every tab. */
+.menu-divider-row {
+  position: relative;
+  height: 1px;
+  margin: 20px 0 28px;
+}
+.menu-divider-row .divider {
+  margin: 0;
+}
+.menu-hours {
+  position: absolute;
+  left: 62px;               /* divider width (48px) + 14px gap */
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  line-height: 1;
+  font-family: var(--font-body);
+  font-size: 1.0rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8B6F47;
+}
+.menu-hours:empty { display: none; }
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

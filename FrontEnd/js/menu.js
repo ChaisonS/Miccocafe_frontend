@@ -31,7 +31,7 @@ const MENU_FOLDER_FILES = {
   matcha: `01_matcha_tea.JPG|02_matcha_latte.JPG|03_micco_matcha.JPG|04_brown_sugar_matcha_latte.JPG|05_strawberry_matcha_latte.JPG|06_mango_matcha_latte.JPG|07_peach_matcha_yakult.JPG|08_Tai_Tea_Matcha.JPG`,
   frozen: `01_GrapeSlushie.JPG|02_mango_coconut_smoothie.JPG|03_pina_coconut_smoothie.JPG|04_ThaiTeaFrappe.JPG|05_MatchaFrappe.JPG|06_coffee_frappe.JPG|07_chocolate_frappe.JPG`,
   miccoSpecials: `01_CrèmeBrûléeBrownSugarBobaLatte.JPG|02_mango_sago.JPG|03_GreenBeanSlush.JPG|04_black_tea_float.JPG|05_mango_float.JPG|06_coffee_float.JPG|07_espresso_float.JPG|08_golden_mango_ade.JPEG|09_pineapple_paradise_ade.JPEG|10_okinawa_sparkling_lemonade.JPEG|11_pink_citrus_ade.JPEG|12_purple_berry_ade.JPEG`,
-  breakfast: `01_breakfast_roll_(bacon_ham_avocado).png|02_meat_floss_breakfast_roll.png|03_ham_micco_platter.JPG|04_bacon_micco_platter.JPG|05_sausage_micco_platter.JPG|06_avocado_micco_platter.JPG|07_omelette.png|08_Strawberry_Jam_Fluffy_Pancake.png|09_blueberry_fluffy_pancakes.png|10_Custard_French_Toast.png|11_breakfast_waffle.png|12_breakfast_waffle_w_mixed_berries.png|13_chicken_salad_on_waffle.JPEG`,
+  breakfast: `01_breakfast_roll_(bacon_ham_avocado).png|02_meat_floss_breakfast_roll.png|03_ham_micco_platter.JPG|04_bacon_micco_platter.JPG|05_sausage_micco_platter.JPG|06_avocado_micco_platter.JPG|07_omelette_new.png|07_omelette.png|08_Strawberry_Jam_Fluffy_Pancake.png|09_blueberry_fluffy_pancakes.png|10_Custard_French_Toast.png|11_breakfast_waffle.png|12_breakfast_waffle_w_mixed_berries.png|13_chicken_salad_on_waffle.JPEG`,
   asianBreakfast: `01_bacon_breakfast_sandwich.JPG|02_ham_breakfast_sandwich.JPG|03_tuna_breakfast_sandwich.JPG|04_dan_bing.png|05_fan_tuan.png`,
   food: `01_garden_salad.png|02_grated_egg_salad.png|03_micco_salad.png|04_harvest_chicken_bowl.png|05_balsamic_avocado_toasts.png|06__street_corn_avocado_toast.png|07_caprese_avocado_toasts.png|08_chili_egg_avocado_toasts.png|09_breakfast_avocado_toasts.png|10_salmon_avocado_toast.png|11_Spicy_Chicken_Fajita_Panini.png|12_Pesto_Chicken_Panini.png|13_Chipotle_Chicken_Panini.png|14_Chicken_Salad_w_Lettuce_on_Croissant_specialty_sandwich.png|15_Ham_Swiss_Cheese_w_Lettuce_on_Croissant_specialty_sandwich.png|16_Turkey_Swiss_Cheese_w_Lettuce_on_Croissant_specialty_sandwich.png|17_egg_white_avocado_w_arugula_crossaint.png|18_BLT.png|19_Grilled_Cheese_Sandwich.png|21_Crispy_chicken_tenders_6pcs.jpg|22_crispy_chicken_tenders_combo_3pcs.jpg|23_garlic_waffle_fries.JPG|24_Onion_rings.jpg|25_french_fries.jpg|26_Sweet_potato_fries_with_plumb_powder.JPG`,
   dessert: `01_Mixed_Berries_Waffle_Sundae.png|02_Matcha_Waffle_Sundae.png|03_Salted_Caramel_Brownie_Waffle_Sundae.png|04_Banana_and_Strawberry_Waffle_Sundae.png|05_lava_cake_USE.JPEG|06_Nutella_Strawberry_Rectangle_Waffle.png|07_Strawberry_Banana_Rectangle_Waffle.png`,
@@ -76,6 +76,8 @@ const MANUAL_MENU_NAMES = {
   miccomatcha: 'Micco Matcha Latte',
   lavacakeuse: 'Lava Cake',
   chickensaladonwaffle: 'Chicken Salad on Waffle',
+  omelettenew: 'Omelette',
+  omelette: 'Ham Tomato Spinach Omelette',
 };
 
 const MANUAL_MENU_IMAGES = {
@@ -176,9 +178,9 @@ const MENU_DEFINITIONS = [
   { id: 'matcha', label: 'Matcha', folder: 'matcha' },
   { id: 'frozen', label: 'Frozen Drinks', folder: 'frozen' },
   { id: 'micco-special', label: 'Micco Special', folder: 'miccoSpecials' },
-  { id: 'breakfast', label: 'Breakfast', folder: 'breakfast' },
-  { id: 'asian-breakfast', label: 'Asian Breakfast', folder: 'asianBreakfast' },
-  { id: 'food', label: 'Food', folder: 'food' },
+  { id: 'breakfast', label: 'Breakfast', folder: 'breakfast', hours: '8:30 AM – 5:30 PM' },
+  { id: 'asian-breakfast', label: 'Asian Breakfast', folder: 'asianBreakfast', hours: '8:30 AM – 5:30 PM' },
+  { id: 'food', label: 'Food', folder: 'food', hours: '8:30 AM – 5:30 PM' },
   { id: 'dessert', label: 'Dessert', folder: 'dessert' },
   { id: 'asian-dessert', label: 'Asian Dessert', folder: 'asianDessert' },
   { id: 'new-items', label: 'New Items', items: [] },
@@ -197,6 +199,7 @@ const MENU = MENU_DEFINITIONS.map(definition => {
     id: definition.id,
     label: definition.label,
     eyebrow: definition.label,
+    hours: definition.hours || '',
     items,
     sections: definition.id === 'food' ? buildFoodSections(items) : undefined,
   };
@@ -291,6 +294,8 @@ function selectFoodSection(label, foodIndex) {
 function renderCategory(category) {
   document.getElementById('menu-eyebrow').textContent = category.eyebrow;
   document.getElementById('menu-title').textContent = category.label;
+  const hoursEl = document.getElementById('menu-hours');
+  if (hoursEl) hoursEl.textContent = category.hours || '';
 
   const grid = document.getElementById('menu-grid');
   grid.innerHTML = renderCategoryItems(category);
