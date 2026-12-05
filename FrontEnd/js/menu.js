@@ -33,7 +33,7 @@ const MENU_FOLDER_FILES = {
   miccoSpecials: `01_CrèmeBrûléeBrownSugarBobaLatte.JPG|02_mango_sago.JPG|03_GreenBeanSlush.JPG|04_black_tea_float.JPG|05_mango_float.JPG|06_coffee_float.JPG|07_espresso_float.JPG|08_golden_mango_ade.JPEG|09_pineapple_paradise_ade.JPEG|10_okinawa_sparkling_lemonade.JPEG|11_pink_citrus_ade.JPEG|12_purple_berry_ade.JPEG`,
   breakfast: `01_breakfast_roll_(bacon_ham_avocado).png|02_meat_floss_breakfast_roll.png|03_ham_micco_platter.JPG|04_bacon_micco_platter.JPG|05_sausage_micco_platter.JPG|06_avocado_micco_platter.JPG|07_omelette_new.png|07_omelette.png|08_Strawberry_Jam_Fluffy_Pancake.png|09_blueberry_fluffy_pancakes.png|10_Custard_French_Toast.png|11_breakfast_waffle.png|12_breakfast_waffle_w_mixed_berries.png|13_chicken_salad_on_waffle.JPEG`,
   asianBreakfast: `01_bacon_breakfast_sandwich.JPG|02_ham_breakfast_sandwich.JPG|03_tuna_breakfast_sandwich.JPG|04_dan_bing.png|05_fan_tuan.png`,
-  food: `01_garden_salad.png|02_grated_egg_salad.png|03_micco_salad.png|04_harvest_chicken_bowl.png|05_balsamic_avocado_toasts.png|06__street_corn_avocado_toast.png|07_caprese_avocado_toasts.png|08_chili_egg_avocado_toasts.png|09_breakfast_avocado_toasts.png|10_salmon_avocado_toast.png|11_Spicy_Chicken_Fajita_Panini.png|12_Pesto_Chicken_Panini.png|13_Chipotle_Chicken_Panini.png|14_Chicken_Salad_w_Lettuce_on_Croissant_specialty_sandwich.png|15_Ham_Swiss_Cheese_w_Lettuce_on_Croissant_specialty_sandwich.png|16_Turkey_Swiss_Cheese_w_Lettuce_on_Croissant_specialty_sandwich.png|17_egg_white_avocado_w_arugula_crossaint.png|18_BLT.png|19_Grilled_Cheese_Sandwich.png|21_Crispy_chicken_tenders_6pcs.jpg|22_crispy_chicken_tenders_combo_3pcs.jpg|23_garlic_waffle_fries.JPG|24_Onion_rings.jpg|25_french_fries.jpg|26_Sweet_potato_fries_with_plumb_powder.JPG`,
+  food: `01_garden_salad.png|02_grated_egg_salad.png|03_micco_salad.png|04_harvest_chicken_bowl.png|05_balsamic_avocado_toast.png|06__street_corn_avocado_toast.png|07_caprese_avocado_toast.png|08_chili_egg_avocado_toast.png|09_breakfast_avocado_toast.png|10_salmon_avocado_toast.png|11_Spicy_Chicken_Fajita_Panini.png|12_Pesto_Chicken_Panini.png|13_Chipotle_Chicken_Panini.png|14_Chicken_Salad_w_Lettuce_on_Croissant_specialty_sandwich.png|15_Ham_Swiss_Cheese_w_Lettuce_on_Croissant_specialty_sandwich.png|16_Turkey_Swiss_Cheese_w_Lettuce_on_Croissant_specialty_sandwich.png|17_egg_white_avocado_w_arugula_crossaint.png|18_BLT.png|19_Grilled_Cheese_Sandwich.png|21_Crispy_chicken_tenders_6pcs.jpg|22_crispy_chicken_tenders_combo_3pcs.jpg|23_garlic_waffle_fries.JPG|24_Onion_rings.jpg|25_french_fries.jpg|26_Sweet_potato_fries_with_plumb_powder.JPG`,
   dessert: `01_Mixed_Berries_Waffle_Sundae.png|02_Matcha_Waffle_Sundae.png|03_Salted_Caramel_Brownie_Waffle_Sundae.png|04_Banana_and_Strawberry_Waffle_Sundae.png|05_lava_cake_USE.JPEG|06_Nutella_Strawberry_Rectangle_Waffle.png|07_Strawberry_Banana_Rectangle_Waffle.png`,
   asianDessert: `01_peanut_douhua.JPG|02_boba_douhua.JPG|03_SnowPearSoup.JPG|04_taro_coconut_sago.png|05_red_bean_taro_ball_shaved_ice.JPG|06_boba_taro_ball_shaved_ice.JPG|07_grass_jelly_taro_ball_shaved_ice.JPG|08_peanut_shaved_ice.png|09_pineapple_taro_ball_shaved_ice.JPG|10_Hot_Grass_Jelly_2.jpg`,
 };
@@ -211,7 +211,7 @@ const MENU_PDF_URL = 'menu.pdf';
 /* ============================================================
    TEMPLATE: single menu item card → HTML string
    ============================================================ */
-function menuItemTemplate(item) {
+function menuItemTemplate(item, index = 0) {
   const tags = item.hot ? [...(item.tags || []), 'hot'] : (item.tags || []);
   const tagsHTML = tags.length
     ? `<div class="menu-item__tags">${tags.map(t => `<span class="menu-tag">${t === 'hot' ? 'Ice | Hot' : t}</span>`).join('')}</div>`
@@ -220,7 +220,7 @@ function menuItemTemplate(item) {
   return `
     <div class="menu-item">
       <div class="menu-item__image">
-        <img src="${item.img}" alt="${item.imgAlt}" loading="lazy" />
+        <img src="${item.img}" alt="${item.imgAlt}" loading="${index < 6 ? 'eager' : 'lazy'}" decoding="async" />
       </div>
       <div class="menu-item__body">
         <div class="menu-item__info">
@@ -285,7 +285,7 @@ function selectFoodSection(label, foodIndex) {
     if (!category) return;
 
     grid.innerHTML = renderCategoryItems(category);
-    animateIn(Array.from(grid.querySelectorAll('.menu-item')), 'right');
+    animateInWhenReady(Array.from(grid.querySelectorAll('.menu-item')), 'right');
   }
 
   updateDropdownActive();
@@ -325,23 +325,36 @@ function animateOut(cards) {
 }
 
 function animateIn(cards, direction) {
-  const fromX = direction === 'right' ? '60px' : '-60px';
+  const fromX = direction === 'right' ? 40 : -40;
   // Set starting position instantly (no transition yet)
   cards.forEach(card => {
+    card.style.willChange = 'transform, opacity';
     card.style.transition = 'none';
     card.style.opacity    = '0';
-    card.style.transform  = `translateX(${fromX}) rotateY(-25deg)`;
+    card.style.transform  = `translate3d(${fromX}px, 0, 0)`;
   });
   // Force reflow so browsers register the starting state
   cards[0]?.offsetHeight;
-  // Now animate each card in with a stagger
+  // Animate in with a stagger (only the first 12 cards are staggered)
   cards.forEach((card, i) => {
     setTimeout(() => {
-      card.style.transition = `opacity 420ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1)`;
+      card.style.transition = 'opacity 320ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1)';
       card.style.opacity    = '1';
-      card.style.transform  = 'translateX(0) rotateY(0deg)';
-    }, i * STAGGER_MS);
+      card.style.transform  = 'translate3d(0, 0, 0)';
+      setTimeout(() => { card.style.willChange = 'auto'; }, 400);
+    }, Math.min(i, 12) * STAGGER_MS);
   });
+}
+
+// Wait (briefly) for the first row of images to be decoded so they don't
+// pop in or stutter while the cards are flying in.
+function animateInWhenReady(cards, direction) {
+  const imgs = cards.slice(0, 6).map(card => card.querySelector('img')).filter(Boolean);
+  const decoded = Promise.all(
+    imgs.map(img => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()))
+  );
+  const timeout = new Promise(resolve => setTimeout(resolve, 350));
+  Promise.race([decoded, timeout]).then(() => animateIn(cards, direction));
 }
 
 
@@ -363,9 +376,6 @@ function switchCategory(newIndex) {
     tab.setAttribute('aria-selected', i === newIndex);
   });
 
-  // Start the outgoing animation without blocking the next click.
-  animateOut(oldCards);
-
   // Swap content
   const category = MENU[newIndex];
   renderCategory(category);
@@ -374,7 +384,7 @@ function switchCategory(newIndex) {
 
   // Animate new cards in
   const newCards = Array.from(grid.querySelectorAll('.menu-item'));
-  animateIn(newCards, direction);
+  animateInWhenReady(newCards, direction);
   updateDropdownActive();
 }
 
@@ -451,6 +461,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Fly first cards in from the right on page load
   const grid = document.getElementById('menu-grid');
   const firstCards = Array.from(grid.querySelectorAll('.menu-item'));
-  animateIn(firstCards, 'right');
+  animateInWhenReady(firstCards, 'right');
   updateDropdownActive();
 });

@@ -38,8 +38,8 @@ const customerPhotos = [
 
 const instagramStoryPhotos = [
   { src: 'images/CustomerPhotos/Carousel2/STORY_01.jpg', alt: 'Customer photo 01' },
-  { src: 'images/CustomerPhotos/Carousel2/STORY_1.1_NEW.jpg', alt: 'Customer photo 01.1' },
-  { src: 'images/CustomerPhotos/Carousel2/STORY_1.2_NEW.jpg', alt: 'Customer photo 01.2' },
+  { src: 'images/CustomerPhotos/Carousel2/STORY_01.1_NEW.jpg', alt: 'Customer photo 01.1' },
+  { src: 'images/CustomerPhotos/Carousel2/STORY_01.2_NEW.jpg', alt: 'Customer photo 01.2' },
   { src: 'images/CustomerPhotos/Carousel2/STORY_02.jpg', alt: 'Customer photo 02' },
   { src: 'images/CustomerPhotos/Carousel2/STORY_03.jpg', alt: 'Customer photo 03' },
   { src: 'images/CustomerPhotos/Carousel2/STORY_04.jpg', alt: 'Customer photo 04' },
@@ -90,15 +90,27 @@ const instagramStoryPhotos = [
 // NYC Mami on the Move (@nyc_mami_on_the_move_nynjpact)
 // Folder: images/CustomerPhotos/Carousel3/
 const influencerPhotos = [
-  { src: 'images/CustomerPhotos/Carousel3/0A88BA04-C57F-4CFE-B0E5-C8E5D4CDD8FE.JPG', alt: 'Photo by NYC Mami on the Move' },
-  { src: 'images/CustomerPhotos/Carousel3/14F13B30-6457-427B-9D27-BB7275411675.JPG', alt: 'Photo by NYC Mami on the Move' },
-  { src: 'images/CustomerPhotos/Carousel3/16595506-EB27-42D7-93C3-25641E0B3C8D.JPG', alt: 'Photo by NYC Mami on the Move' },
-  { src: 'images/CustomerPhotos/Carousel3/192E19C0-51DE-44B5-BAA4-21ED49AB57A0.jpg', alt: 'Photo by NYC Mami on the Move' },
-  { src: 'images/CustomerPhotos/Carousel3/4839F25C-6379-45B0-B79D-E7DCD3B14036.JPG', alt: 'Photo by NYC Mami on the Move' },
-  { src: 'images/CustomerPhotos/Carousel3/93B6B083-FDDC-4A8C-8A1E-ECA964C6398E.JPG', alt: 'Photo by NYC Mami on the Move' },
-  { src: 'images/CustomerPhotos/Carousel3/A9808C48-8CEF-4EC8-A50A-882EA72F4274.JPG', alt: 'Photo by NYC Mami on the Move' },
-  { src: 'images/CustomerPhotos/Carousel3/D9862EC8-ECF0-497F-862C-BBB35A2C0441.jpg', alt: 'Photo by NYC Mami on the Move' },
-  { src: 'images/CustomerPhotos/Carousel3/E64019CD-7197-48BE-843D-B2F0378B728E.JPG', alt: 'Photo by NYC Mami on the Move' }
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_1.jpg', alt: 'Photo by Google' },
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_2.jpg', alt: 'Photo by Google' },
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_3.jpg', alt: 'Photo by Google' },
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_4.jpg', alt: 'Photo by Google' },
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_5.jpg', alt: 'Photo by Google' },
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_6.jpg', alt: 'Photo by Google' },
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_7.jpg', alt: 'Photo by Google' },
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_8.jpg', alt: 'Photo by Google' },
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_9.jpg', alt: 'Photo by Google' },
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_10.jpg', alt: 'Photo by Google'},
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_11.jpg', alt: 'Photo by Google'},
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_12.jpg', alt: 'Photo by Google'},
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_13.jpg', alt: 'Photo by Google'},
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_14.jpg', alt: 'Photo by Google'},
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_15.jpg', alt: 'Photo by Google'},
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_16.jpg', alt: 'Photo by Google'},
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_17.jpg', alt: 'Photo by Google'},
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_18.jpg', alt: 'Photo by Google'},
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_19.jpg', alt: 'Photo by Google'},
+  { src: 'images/CustomerPhotos/Carousel3/Google_pic_20.jpg', alt: 'Photo by Google'},
+
 ];
 
 document.addEventListener('DOMContentLoaded', () => {

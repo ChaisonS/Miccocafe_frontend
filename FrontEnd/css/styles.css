@@ -938,7 +938,16 @@ p  {
   aspect-ratio: 4/5;
   overflow: hidden;
 }
-.about-story__image img { width: 100%; height: 100%; object-fit: cover; }
+.about-story__image img {
+  display: block;
+  width: 100%;
+  transition: transform 0.5s ease;
+}
+
+.about-story__image:hover img {
+  transform: scale(1.08);
+}
+
 .about-story__text p { color: #111111; margin-bottom: 20px; font-size: 1.3rem;}
 
 .values { background: var(--color-white); }
