@@ -1478,3 +1478,58 @@ p  {
   box-shadow: 0 6px 24px rgba(43,27,14,0.12);
   transform: translateY(-3px);
 }
+
+/* ============================================================
+   PHONE FIXES (keep at end of file so these win)
+   ============================================================ */
+@media (max-width: 768px) {
+  /* 44px tap target for the menu button */
+  .nav__hamburger { width: 44px; height: 44px; align-items: center; justify-content: center; }
+
+  .gallery { width: 90%; gap: 12px; }
+  .gallery__item img { border-radius: 20px; }
+
+  /* One hours entry per line, without stray separators */
+  .hours-strip__bottom { flex-direction: column; gap: 6px; }
+  .hours-strip .sep { display: none; }
+
+  /* Keep category dropdowns inside the screen */
+  .menu-tab { min-height: 44px; }
+  .menu-tab-dropdown { width: 100%; min-width: 0; }
+  .menu-dropdown__item { white-space: normal; }
+
+  .about-story__text p { font-size: 1.05rem; }
+  .about-story__image { aspect-ratio: 4 / 3; }
+
+  /* Customer photo stacks: one per row instead of three squeezed */
+  .photo-slots { grid-template-columns: minmax(0, 260px); justify-content: center; gap: 32px; }
+}
+
+@media (max-width: 480px) {
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery__item:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+}
+
+/* Show the whole sign photo on phones */
+@media (max-width: 768px) {
+  .about-story__image { aspect-ratio: auto; height: auto; }
+  .about-story__image img { height: auto; }
+}
+
+/* Show whole photos on the home page too */
+@media (max-width: 768px) {
+  .intro__image, .team__image { aspect-ratio: auto; height: auto; }
+  .intro__image img, .team__image img { height: auto; }
+}
+
+/* Menu: 2 items per row on phones, 3 on wider screens */
+@media (max-width: 768px) {
+  .menu-grid, .menu-section__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .menu-item__body { padding: 10px; flex-wrap: wrap; gap: 6px; }
+  .menu-item__info { min-width: 0; }
+  .menu-item__info h4 { font-size: 0.95rem; overflow-wrap: anywhere; }
+  .menu-item__desc { font-size: 0.75rem; }
+}
+@media (min-width: 600px) and (max-width: 768px) {
+  .menu-grid, .menu-section__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
